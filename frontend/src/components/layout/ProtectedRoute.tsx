@@ -9,8 +9,8 @@ export function ProtectedRoute({ children }: { children: ReactNode }) {
 
   if (loading) {
     return (
-      <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-slate-400">
-        <Loader2 className="h-7 w-7 animate-spin text-indigo-400" />
+      <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-[#64748B]">
+        <Loader2 className="h-7 w-7 animate-spin text-[#4F46E5]" />
         <p className="text-sm">Checking your session...</p>
       </div>
     );

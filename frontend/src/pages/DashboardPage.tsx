@@ -47,13 +47,13 @@ function DashboardSectionSkeleton({ rows = 2 }: { rows?: number }) {
       {Array.from({ length: rows }, (_, idx) => (
         <div
           key={idx}
-          className="flex items-center gap-4 rounded-xl border border-slate-800 bg-slate-950/60 p-4"
+          className="flex items-center gap-4 rounded-xl border border-[#E2E8F0] bg-slate-50 p-4"
         >
-          <div className="h-14 w-14 shrink-0 animate-pulse rounded-lg bg-slate-800" />
+          <div className="h-14 w-14 shrink-0 animate-pulse rounded-lg bg-slate-200" />
           <div className="min-w-0 flex-1 space-y-2">
-            <div className="h-3.5 w-32 animate-pulse rounded bg-slate-800" />
-            <div className="h-4 w-2/3 animate-pulse rounded bg-slate-800" />
-            <div className="h-3 w-1/2 animate-pulse rounded bg-slate-800/70" />
+            <div className="h-3.5 w-32 animate-pulse rounded bg-slate-200" />
+            <div className="h-4 w-2/3 animate-pulse rounded bg-slate-200" />
+            <div className="h-3 w-1/2 animate-pulse rounded bg-slate-200/80" />
           </div>
         </div>
       ))}
@@ -220,12 +220,12 @@ export function DashboardPage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-800/90 bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950/40 p-6 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-[#111827] sm:text-3xl">
             My Detective Dashboard
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-[#64748B]">
             Manage your Lost &amp; Found reports, verify incoming claims, and complete item handovers.
           </p>
         </div>
@@ -235,14 +235,14 @@ export function DashboardPage() {
             type="button"
             disabled={loading}
             onClick={() => void loadDashboard()}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-xs font-semibold text-slate-200 transition hover:bg-slate-800 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#111827] shadow-xs transition hover:bg-slate-50 disabled:opacity-50"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`h-3.5 w-3.5 text-[#64748B] ${loading ? 'animate-spin' : ''}`} />
             Refresh
           </button>
           <Link
             to="/report"
-            className="inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:bg-indigo-400"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#4F46E5] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
           >
             <PlusCircle className="h-4 w-4" />
             New Report
@@ -252,19 +252,19 @@ export function DashboardPage() {
 
       {/* Summary Cards: My Lost Items, My Found Items, Claims Received, My Claims */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-rose-500/20 bg-slate-900/75 p-5 shadow-lg">
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-400">My Lost Items</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-500/15 text-rose-400">
+            <span className="text-xs font-medium text-[#64748B]">My Lost Items</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
               <PackageSearch className="h-4 w-4" />
             </span>
           </div>
           {loading ? (
-            <div className="mt-3 h-7 w-16 animate-pulse rounded bg-slate-800" />
+            <div className="mt-3 h-7 w-16 animate-pulse rounded bg-slate-200" />
           ) : (
             <>
-              <p className="mt-2 text-2xl font-bold text-white">{myLostItems.length}</p>
-              <p className="mt-1 text-[11px] text-slate-400">
+              <p className="mt-2 text-2xl font-bold text-[#111827]">{myLostItems.length}</p>
+              <p className="mt-1 text-[11px] text-[#64748B]">
                 {myLostItems.filter((it) => it.status === 'active').length} active •{' '}
                 {myLostItems.filter((it) => it.status === 'returned').length} returned
               </p>
@@ -272,19 +272,19 @@ export function DashboardPage() {
           )}
         </div>
 
-        <div className="rounded-2xl border border-emerald-500/20 bg-slate-900/75 p-5 shadow-lg">
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-400">My Found Items</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+            <span className="text-xs font-medium text-[#64748B]">My Found Items</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-green-50 text-[#16A34A]">
               <PackageCheck className="h-4 w-4" />
             </span>
           </div>
           {loading ? (
-            <div className="mt-3 h-7 w-16 animate-pulse rounded bg-slate-800" />
+            <div className="mt-3 h-7 w-16 animate-pulse rounded bg-slate-200" />
           ) : (
             <>
-              <p className="mt-2 text-2xl font-bold text-white">{myFoundItems.length}</p>
-              <p className="mt-1 text-[11px] text-slate-400">
+              <p className="mt-2 text-2xl font-bold text-[#111827]">{myFoundItems.length}</p>
+              <p className="mt-1 text-[11px] text-[#64748B]">
                 {myFoundItems.filter((it) => it.status === 'active').length} active •{' '}
                 {returnedItemsCount} total returned
               </p>
@@ -292,21 +292,21 @@ export function DashboardPage() {
           )}
         </div>
 
-        <div className="rounded-2xl border border-indigo-500/25 bg-indigo-950/20 p-5 shadow-lg">
+        <div className="rounded-2xl border border-indigo-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-indigo-200">Claims Received</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500/20 text-indigo-300">
+            <span className="text-xs font-medium text-[#4F46E5]">Claims Received</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 text-[#4F46E5]">
               <ShieldCheck className="h-4 w-4" />
             </span>
           </div>
           {loading ? (
-            <div className="mt-3 h-7 w-16 animate-pulse rounded bg-slate-800" />
+            <div className="mt-3 h-7 w-16 animate-pulse rounded bg-indigo-100" />
           ) : (
             <>
-              <p className="mt-2 text-2xl font-bold text-indigo-300">{receivedClaims.length}</p>
-              <p className="mt-1 text-[11px] text-slate-300">
+              <p className="mt-2 text-2xl font-bold text-[#4F46E5]">{receivedClaims.length}</p>
+              <p className="mt-1 text-[11px] text-[#64748B]">
                 {pendingReceivedCount > 0 ? (
-                  <span className="font-semibold text-amber-300">
+                  <span className="font-semibold text-amber-700">
                     {pendingReceivedCount} awaiting your review
                   </span>
                 ) : (
@@ -317,19 +317,19 @@ export function DashboardPage() {
           )}
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5 shadow-lg">
+        <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-400">My Claims</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+            <span className="text-xs font-medium text-[#64748B]">My Claims</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-green-50 text-[#16A34A]">
               <Inbox className="h-4 w-4" />
             </span>
           </div>
           {loading ? (
-            <div className="mt-3 h-7 w-16 animate-pulse rounded bg-slate-800" />
+            <div className="mt-3 h-7 w-16 animate-pulse rounded bg-slate-200" />
           ) : (
             <>
-              <p className="mt-2 text-2xl font-bold text-emerald-400">{myClaims.length}</p>
-              <p className="mt-1 text-[11px] text-slate-400">
+              <p className="mt-2 text-2xl font-bold text-[#16A34A]">{myClaims.length}</p>
+              <p className="mt-1 text-[11px] text-[#64748B]">
                 {approvedMyClaimsCount} approved •{' '}
                 {myClaims.filter((c) => c.status === 'pending').length} pending
               </p>
@@ -339,32 +339,32 @@ export function DashboardPage() {
       </div>
 
       {/* Beginner-Friendly Status Guide */}
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-800/80 bg-slate-900/50 px-4 py-3 text-xs text-slate-300">
-        <span className="font-semibold text-slate-200">Status Guide:</span>
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-white px-4 py-3 text-xs text-[#64748B] shadow-xs">
+        <span className="font-semibold text-[#111827]">Status Guide:</span>
         <span className="inline-flex items-center gap-1.5">
           <ClaimStatusBadge status="pending" />
-          <span className="text-slate-400">Waiting for finder review</span>
+          <span>Waiting for finder review</span>
         </span>
         <span className="inline-flex items-center gap-1.5">
           <ClaimStatusBadge status="approved" />
-          <span className="text-slate-400">Verified — ready for handover</span>
+          <span>Verified — ready for handover</span>
         </span>
         <span className="inline-flex items-center gap-1.5">
           <ClaimStatusBadge status="rejected" />
-          <span className="text-slate-400">Not matched</span>
+          <span>Not matched</span>
         </span>
         <span className="inline-flex items-center gap-1.5">
           <StatusBadge status="returned" />
-          <span className="text-slate-400">Handover completed</span>
+          <span>Handover completed</span>
         </span>
       </div>
 
       {errorMessage && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-xs text-rose-200"
+          className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-800"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
           <span>{errorMessage}</span>
         </div>
       )}
@@ -372,26 +372,26 @@ export function DashboardPage() {
       {successMessage && (
         <div
           role="status"
-          className="flex items-start gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs text-emerald-200"
+          className="flex items-start gap-2.5 rounded-xl border border-green-200 bg-green-50 p-3.5 text-xs text-green-800"
         >
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
           <span>{successMessage}</span>
         </div>
       )}
 
       {/* Finder's Claim Review: Claims Received */}
-      <section className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
+      <section className="space-y-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <ShieldCheck className="h-5 w-5 text-emerald-400" />
+            <ShieldCheck className="h-5 w-5 text-[#16A34A]" />
             <div>
-              <h2 className="text-lg font-semibold text-white">Claims Received</h2>
-              <p className="text-xs text-slate-400">
+              <h2 className="text-lg font-semibold text-[#111827]">Claims Received</h2>
+              <p className="text-xs text-[#64748B]">
                 Compare claimant verification answers with your private clue before approving.
               </p>
             </div>
           </div>
-          <span className="rounded-full bg-slate-800 px-3 py-1 text-xs font-medium text-slate-300">
+          <span className="rounded-full border border-[#E2E8F0] bg-slate-50 px-3 py-1 text-xs font-medium text-[#64748B]">
             {receivedClaims.length} {receivedClaims.length === 1 ? 'claim' : 'claims'}
           </span>
         </div>
@@ -399,12 +399,12 @@ export function DashboardPage() {
         {loading ? (
           <DashboardSectionSkeleton rows={2} />
         ) : receivedClaims.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-800 bg-slate-950/50 p-8 text-center">
-            <ShieldCheck className="mx-auto h-8 w-8 text-slate-600" />
-            <p className="mt-2.5 text-sm font-medium text-slate-200">
+          <div className="rounded-xl border border-dashed border-[#E2E8F0] bg-slate-50 p-8 text-center">
+            <ShieldCheck className="mx-auto h-8 w-8 text-slate-400" />
+            <p className="mt-2.5 text-sm font-medium text-[#111827]">
               No incoming claims yet
             </p>
-            <p className="mx-auto mt-1 max-w-md text-xs text-slate-400">
+            <p className="mx-auto mt-1 max-w-md text-xs text-[#64748B]">
               When someone submits a verification claim on one of your Found items, you can review their answer and approve or reject it here.
             </p>
           </div>
@@ -422,13 +422,13 @@ export function DashboardPage() {
                   key={claim.id}
                   className={`space-y-4 rounded-xl border p-4 sm:p-5 ${
                     canReview
-                      ? 'border-indigo-500/35 bg-slate-950/85'
-                      : 'border-slate-800 bg-slate-950/70'
+                      ? 'border-indigo-200 bg-indigo-50/30'
+                      : 'border-[#E2E8F0] bg-slate-50/70'
                   }`}
                 >
                   <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                     <div className="flex min-w-0 items-center gap-3.5">
-                      <div className="h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-slate-800 bg-slate-900">
+                      <div className="h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-[#E2E8F0] bg-slate-100">
                         {item?.image_url ? (
                           <img
                             src={item.image_url}
@@ -438,7 +438,7 @@ export function DashboardPage() {
                             className="h-full w-full object-cover"
                           />
                         ) : (
-                          <div className="flex h-full w-full items-center justify-center text-slate-600">
+                          <div className="flex h-full w-full items-center justify-center text-slate-400">
                             <ImageOff className="h-5 w-5" />
                           </div>
                         )}
@@ -448,11 +448,11 @@ export function DashboardPage() {
                           <ClaimStatusBadge status={claim.status} />
                           {item && <StatusBadge status={item.status} />}
                           {canReview && (
-                            <span className="rounded-full bg-indigo-500/15 px-2 py-0.5 text-[11px] font-semibold text-indigo-300">
+                            <span className="rounded-full border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-[#4F46E5]">
                               Action Needed
                             </span>
                           )}
-                          <span className="inline-flex items-center gap-1 text-xs text-slate-400">
+                          <span className="inline-flex items-center gap-1 text-xs text-[#64748B]">
                             <Calendar className="h-3 w-3" />
                             {formatClaimDate(claim.created_at)}
                           </span>
@@ -460,12 +460,12 @@ export function DashboardPage() {
                         {item ? (
                           <Link
                             to={`/items/${item.id}`}
-                            className="block truncate text-sm font-semibold text-white hover:text-indigo-300"
+                            className="block truncate text-sm font-semibold text-[#111827] hover:text-[#4F46E5]"
                           >
                             {item.title}
                           </Link>
                         ) : (
-                          <p className="text-sm font-semibold text-slate-300">Item Report</p>
+                          <p className="text-sm font-semibold text-[#111827]">Item Report</p>
                         )}
                       </div>
                     </div>
@@ -477,7 +477,7 @@ export function DashboardPage() {
                             type="button"
                             disabled={isReviewing}
                             onClick={() => void handleReviewClaim(claim.id, 'approved')}
-                            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-50"
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-[#16A34A] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-green-700 disabled:opacity-50"
                           >
                             {isReviewing ? (
                               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -490,7 +490,7 @@ export function DashboardPage() {
                             type="button"
                             disabled={isReviewing}
                             onClick={() => void handleReviewClaim(claim.id, 'rejected')}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs font-semibold text-rose-300 transition hover:bg-rose-500/20 disabled:opacity-50"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 disabled:opacity-50"
                           >
                             <XCircle className="h-3.5 w-3.5" />
                             Reject
@@ -503,7 +503,7 @@ export function DashboardPage() {
                           type="button"
                           disabled={isItemBusy}
                           onClick={() => void handleMarkReturned(item.id)}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#16A34A] px-4 py-2 text-xs font-semibold text-white transition hover:bg-green-700 disabled:opacity-50"
                         >
                           {isItemBusy ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -516,25 +516,25 @@ export function DashboardPage() {
                     </div>
                   </div>
 
-                  <div className="rounded-lg border border-slate-800/90 bg-slate-900/60 p-3 text-xs">
-                    <p className="font-semibold text-slate-400">Claimant&apos;s Message</p>
-                    <p className="mt-1 break-words text-slate-200">{claim.message}</p>
+                  <div className="rounded-lg border border-[#E2E8F0] bg-white p-3 text-xs">
+                    <p className="font-semibold text-[#64748B]">Claimant&apos;s Message</p>
+                    <p className="mt-1 break-words text-[#111827]">{claim.message}</p>
                   </div>
 
                   <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-lg border border-indigo-500/25 bg-indigo-950/20 p-3 text-xs">
-                      <p className="font-semibold text-indigo-300">
+                    <div className="rounded-lg border border-indigo-200 bg-indigo-50/70 p-3 text-xs">
+                      <p className="font-semibold text-[#4F46E5]">
                         Claimant&apos;s Verification Answer
                       </p>
-                      <p className="mt-1 break-words text-slate-200">{claim.verification_answer}</p>
+                      <p className="mt-1 break-words text-[#111827]">{claim.verification_answer}</p>
                     </div>
 
-                    <div className="rounded-lg border border-amber-500/25 bg-amber-950/15 p-3 text-xs">
-                      <p className="flex items-center gap-1.5 font-semibold text-amber-300">
+                    <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-3 text-xs">
+                      <p className="flex items-center gap-1.5 font-semibold text-amber-800">
                         <Lock className="h-3.5 w-3.5" />
                         Your Private Verification Clue
                       </p>
-                      <p className="mt-1 break-words text-slate-200">
+                      <p className="mt-1 break-words text-[#111827]">
                         {claim.private_verification_detail ??
                           'No private verification clue was saved on this item.'}
                       </p>
@@ -548,18 +548,18 @@ export function DashboardPage() {
       </section>
 
       {/* Claimant Dashboard: My Claims */}
-      <section className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
+      <section className="space-y-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <Inbox className="h-5 w-5 text-indigo-400" />
+            <Inbox className="h-5 w-5 text-[#4F46E5]" />
             <div>
-              <h2 className="text-lg font-semibold text-white">My Claims</h2>
-              <p className="text-xs text-slate-400">
+              <h2 className="text-lg font-semibold text-[#111827]">My Claims</h2>
+              <p className="text-xs text-[#64748B]">
                 Track ownership verification requests you have submitted.
               </p>
             </div>
           </div>
-          <span className="rounded-full bg-slate-800 px-3 py-1 text-xs font-medium text-slate-300">
+          <span className="rounded-full border border-[#E2E8F0] bg-slate-50 px-3 py-1 text-xs font-medium text-[#64748B]">
             {myClaims.length} {myClaims.length === 1 ? 'claim' : 'claims'}
           </span>
         </div>
@@ -567,17 +567,17 @@ export function DashboardPage() {
         {loading ? (
           <DashboardSectionSkeleton rows={2} />
         ) : myClaims.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-800 bg-slate-950/50 p-8 text-center">
-            <Inbox className="mx-auto h-8 w-8 text-slate-600" />
-            <p className="mt-2.5 text-sm font-medium text-slate-200">
+          <div className="rounded-xl border border-dashed border-[#E2E8F0] bg-slate-50 p-8 text-center">
+            <Inbox className="mx-auto h-8 w-8 text-slate-400" />
+            <p className="mt-2.5 text-sm font-medium text-[#111827]">
               You haven&apos;t submitted any claims yet
             </p>
-            <p className="mx-auto mt-1 max-w-md text-xs text-slate-400">
+            <p className="mx-auto mt-1 max-w-md text-xs text-[#64748B]">
               Browse active Found reports or AI Detective matches to claim your lost item with private verification.
             </p>
             <Link
               to="/"
-              className="mt-4 inline-flex items-center gap-1.5 rounded-xl border border-indigo-500/35 bg-indigo-500/15 px-4 py-2 text-xs font-semibold text-indigo-200 transition hover:bg-indigo-500/25"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-xs font-semibold text-[#4F46E5] transition hover:bg-indigo-100"
             >
               Explore Active Reports
             </Link>
@@ -600,10 +600,10 @@ export function DashboardPage() {
               return (
                 <div
                   key={claim.id}
-                  className="flex flex-col justify-between gap-4 rounded-xl border border-slate-800 bg-slate-950/70 p-4 sm:flex-row sm:items-center"
+                  className="flex flex-col justify-between gap-4 rounded-xl border border-[#E2E8F0] bg-slate-50/70 p-4 sm:flex-row sm:items-center"
                 >
                   <div className="flex min-w-0 items-start gap-3.5">
-                    <div className="h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-slate-800 bg-slate-900">
+                    <div className="h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-[#E2E8F0] bg-slate-100">
                       {item?.image_url ? (
                         <img
                           src={item.image_url}
@@ -613,7 +613,7 @@ export function DashboardPage() {
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center text-slate-600">
+                        <div className="flex h-full w-full items-center justify-center text-slate-400">
                           <ImageOff className="h-5 w-5" />
                         </div>
                       )}
@@ -623,7 +623,7 @@ export function DashboardPage() {
                       <div className="flex flex-wrap items-center gap-2">
                         <ClaimStatusBadge status={claim.status} />
                         {item?.status === 'returned' && <StatusBadge status="returned" />}
-                        <span className="inline-flex items-center gap-1 text-xs text-slate-400">
+                        <span className="inline-flex items-center gap-1 text-xs text-[#64748B]">
                           <Calendar className="h-3 w-3" />
                           Submitted {formatClaimDate(claim.created_at)}
                         </span>
@@ -632,15 +632,15 @@ export function DashboardPage() {
                       {item ? (
                         <Link
                           to={`/items/${item.id}`}
-                          className="block truncate text-sm font-semibold text-white hover:text-indigo-300"
+                          className="block truncate text-sm font-semibold text-[#111827] hover:text-[#4F46E5]"
                         >
                           {item.title}
                         </Link>
                       ) : (
-                        <p className="text-sm font-semibold text-slate-300">Claimed Item</p>
+                        <p className="text-sm font-semibold text-[#111827]">Claimed Item</p>
                       )}
 
-                      <p className="text-xs text-slate-300">{statusGuidance}</p>
+                      <p className="text-xs text-[#64748B]">{statusGuidance}</p>
                     </div>
                   </div>
 
@@ -648,7 +648,7 @@ export function DashboardPage() {
                     {item && (
                       <Link
                         to={`/items/${item.id}`}
-                        className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-800"
+                        className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#111827] transition hover:bg-slate-100"
                       >
                         View Item
                       </Link>
@@ -659,7 +659,7 @@ export function DashboardPage() {
                         type="button"
                         disabled={isWithdrawing}
                         onClick={() => void handleWithdrawClaim(claim.id)}
-                        className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-300 transition hover:bg-rose-500/20 disabled:opacity-50"
+                        className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-700 transition hover:bg-rose-100 disabled:opacity-50"
                       >
                         {isWithdrawing ? 'Withdrawing...' : 'Withdraw'}
                       </button>
@@ -673,13 +673,13 @@ export function DashboardPage() {
       </section>
 
       {/* My Reported Items (Lost & Found List with Tabs) */}
-      <section className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
+      <section className="space-y-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <FolderSearch className="h-5 w-5 text-indigo-400" />
+            <FolderSearch className="h-5 w-5 text-[#4F46E5]" />
             <div>
-              <h2 className="text-lg font-semibold text-white">My Reported Items</h2>
-              <p className="text-xs text-slate-400">
+              <h2 className="text-lg font-semibold text-[#111827]">My Reported Items</h2>
+              <p className="text-xs text-[#64748B]">
                 Filter between your Lost and Found reports, update status, or inspect AI matches.
               </p>
             </div>
@@ -699,8 +699,8 @@ export function DashboardPage() {
                 onClick={() => setItemFilter(tab.key)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                   itemFilter === tab.key
-                    ? 'bg-indigo-500 text-white'
-                    : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                    ? 'bg-[#4F46E5] text-white'
+                    : 'bg-slate-100 text-[#64748B] hover:bg-slate-200 hover:text-[#111827]'
                 }`}
               >
                 {tab.label}
@@ -712,21 +712,21 @@ export function DashboardPage() {
         {loading ? (
           <DashboardSectionSkeleton rows={3} />
         ) : visibleItems.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-800 bg-slate-950/50 p-8 text-center">
-            <FolderSearch className="mx-auto h-8 w-8 text-slate-600" />
-            <p className="mt-2.5 text-sm font-medium text-slate-200">
+          <div className="rounded-xl border border-dashed border-[#E2E8F0] bg-slate-50 p-8 text-center">
+            <FolderSearch className="mx-auto h-8 w-8 text-slate-400" />
+            <p className="mt-2.5 text-sm font-medium text-[#111827]">
               {myItems.length === 0
                 ? 'You have not posted any reports yet.'
                 : `No ${itemFilter} reports found.`}
             </p>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-[#64748B]">
               {myItems.length === 0
                 ? 'Create a Lost or Found report to start tracking items with FINDORA.'
                 : 'Switch tabs above or publish a new report.'}
             </p>
             <Link
               to={itemFilter === 'found' ? '/report?type=found' : '/report?type=lost'}
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigo-400"
+              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#4F46E5] px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700"
             >
               <PlusCircle className="h-4 w-4" />
               {itemFilter === 'found' ? 'Report Found Item' : 'Create Report'}
@@ -741,10 +741,10 @@ export function DashboardPage() {
               return (
                 <div
                   key={item.id}
-                  className="flex flex-col justify-between gap-4 rounded-xl border border-slate-800 bg-slate-950/70 p-4 transition hover:border-slate-700 sm:flex-row sm:items-center"
+                  className="flex flex-col justify-between gap-4 rounded-xl border border-[#E2E8F0] bg-slate-50/70 p-4 transition hover:border-indigo-200 sm:flex-row sm:items-center"
                 >
                   <div className="flex min-w-0 items-center gap-4">
-                    <div className="h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-slate-800 bg-slate-900">
+                    <div className="h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-[#E2E8F0] bg-slate-100">
                       {item.image_url ? (
                         <img
                           src={item.image_url}
@@ -754,7 +754,7 @@ export function DashboardPage() {
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center text-slate-600">
+                        <div className="flex h-full w-full items-center justify-center text-slate-400">
                           <ImageOff className="h-5 w-5" />
                         </div>
                       )}
@@ -763,15 +763,15 @@ export function DashboardPage() {
                       <div className="flex flex-wrap items-center gap-2">
                         <StatusBadge type={item.type} />
                         <StatusBadge status={item.status} />
-                        <span className="text-xs font-medium text-indigo-400">{item.category}</span>
+                        <span className="text-xs font-medium text-[#4F46E5]">{item.category}</span>
                       </div>
                       <Link
                         to={`/items/${item.id}`}
-                        className="block truncate text-sm font-semibold text-white hover:text-indigo-300"
+                        className="block truncate text-sm font-semibold text-[#111827] hover:text-[#4F46E5]"
                       >
                         {item.title}
                       </Link>
-                      <p className="inline-flex items-center gap-1 text-xs text-slate-400">
+                      <p className="inline-flex items-center gap-1 text-xs text-[#64748B]">
                         <MapPin className="h-3 w-3 shrink-0" />
                         <span className="truncate">{item.location_name}</span>
                         <span>•</span>
@@ -783,7 +783,7 @@ export function DashboardPage() {
                   <div className="flex flex-wrap shrink-0 items-center gap-2">
                     <Link
                       to={`/items/${item.id}`}
-                      className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-800"
+                      className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#111827] transition hover:bg-slate-100"
                     >
                       View Details
                     </Link>
@@ -793,7 +793,7 @@ export function DashboardPage() {
                         type="button"
                         disabled={isBusy}
                         onClick={() => void handleMarkReturned(item.id)}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#16A34A] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-green-700 disabled:opacity-50"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         Mark as Returned
@@ -805,7 +805,7 @@ export function DashboardPage() {
                       value={item.status}
                       disabled={isBusy}
                       onChange={(e) => void handleStatusUpdate(item.id, e.target.value as ItemStatus)}
-                      className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-medium capitalize text-slate-200 focus:border-indigo-500 focus:outline-none disabled:opacity-50"
+                      className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-medium capitalize text-[#111827] focus:border-[#4F46E5] focus:outline-none disabled:opacity-50"
                     >
                       {ITEM_STATUSES.map((status) => (
                         <option key={status} value={status}>
@@ -820,7 +820,7 @@ export function DashboardPage() {
                         disabled={isBusy}
                         onClick={() => setConfirmDeleteId(item.id)}
                         title="Delete report"
-                        className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-xs font-medium text-rose-300 transition hover:bg-rose-500/20 disabled:opacity-50"
+                        className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-medium text-rose-700 transition hover:bg-rose-100 disabled:opacity-50"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                         <span className="hidden sm:inline">Delete</span>
@@ -831,7 +831,7 @@ export function DashboardPage() {
                           type="button"
                           disabled={isBusy}
                           onClick={() => void handleDelete(item.id)}
-                          className="rounded-lg bg-rose-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-rose-500 disabled:opacity-50"
+                          className="rounded-lg bg-rose-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-50"
                         >
                           {isBusy ? 'Deleting...' : 'Confirm'}
                         </button>
@@ -839,7 +839,7 @@ export function DashboardPage() {
                           type="button"
                           disabled={isBusy}
                           onClick={() => setConfirmDeleteId(null)}
-                          className="rounded-lg border border-slate-700 px-2 py-1.5 text-xs text-slate-300 hover:bg-slate-800"
+                          className="rounded-lg border border-[#E2E8F0] bg-white px-2 py-1.5 text-xs text-[#64748B] hover:bg-slate-100"
                         >
                           Cancel
                         </button>

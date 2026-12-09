@@ -257,16 +257,16 @@ export function ItemDetailPage() {
   if (loading) {
     return (
       <div className="mx-auto max-w-5xl space-y-6">
-        <div className="h-5 w-36 animate-pulse rounded bg-slate-800" />
-        <div className="grid overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/70 lg:grid-cols-12">
-          <div className="h-80 animate-pulse bg-slate-800/70 lg:col-span-5" />
+        <div className="h-5 w-36 animate-pulse rounded bg-slate-200" />
+        <div className="grid overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white shadow-sm lg:grid-cols-12">
+          <div className="h-80 animate-pulse bg-slate-200 lg:col-span-5" />
           <div className="space-y-4 p-6 lg:col-span-7">
-            <div className="h-5 w-32 animate-pulse rounded bg-slate-800" />
-            <div className="h-8 w-3/4 animate-pulse rounded bg-slate-800" />
-            <div className="h-16 w-full animate-pulse rounded bg-slate-800/70" />
+            <div className="h-5 w-32 animate-pulse rounded bg-slate-200" />
+            <div className="h-8 w-3/4 animate-pulse rounded bg-slate-200" />
+            <div className="h-16 w-full animate-pulse rounded bg-slate-100" />
             <div className="grid gap-3 sm:grid-cols-2">
-              <div className="h-16 animate-pulse rounded-xl bg-slate-800/70" />
-              <div className="h-16 animate-pulse rounded-xl bg-slate-800/70" />
+              <div className="h-16 animate-pulse rounded-xl bg-slate-100" />
+              <div className="h-16 animate-pulse rounded-xl bg-slate-100" />
             </div>
           </div>
         </div>
@@ -276,16 +276,16 @@ export function ItemDetailPage() {
 
   if (!item) {
     return (
-      <div className="mx-auto max-w-2xl space-y-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-8 text-center">
-        <AlertCircle className="mx-auto h-9 w-9 text-amber-400" />
-        <h1 className="text-xl font-bold text-white">Item Report Not Found</h1>
-        <p className="text-sm text-slate-400">
+      <div className="mx-auto max-w-2xl space-y-4 rounded-2xl border border-[#E2E8F0] bg-white p-8 text-center shadow-sm">
+        <AlertCircle className="mx-auto h-9 w-9 text-amber-600" />
+        <h1 className="text-xl font-bold text-[#111827]">Item Report Not Found</h1>
+        <p className="text-sm text-[#64748B]">
           {errorMessage ??
             'This report may have been removed, claimed, or marked as returned by its owner.'}
         </p>
         <Link
           to="/"
-          className="inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-400"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#4F46E5] px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
         >
           <ArrowLeft className="h-4 w-4" />
           Return to Feed
@@ -303,7 +303,7 @@ export function ItemDetailPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 transition hover:text-white"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#64748B] transition hover:text-[#111827]"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Explore Feed
@@ -312,9 +312,9 @@ export function ItemDetailPage() {
         {user && (
           <Link
             to="/dashboard"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-semibold text-[#111827] shadow-xs transition hover:bg-slate-50"
           >
-            <LayoutDashboard className="h-3.5 w-3.5 text-indigo-400" />
+            <LayoutDashboard className="h-3.5 w-3.5 text-[#4F46E5]" />
             My Dashboard
           </Link>
         )}
@@ -323,9 +323,9 @@ export function ItemDetailPage() {
       {errorMessage && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-xs text-rose-200"
+          className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-800"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
           <span>{errorMessage}</span>
         </div>
       )}
@@ -333,18 +333,18 @@ export function ItemDetailPage() {
       {actionMessage && (
         <div
           role="status"
-          className="flex items-start gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs text-emerald-200"
+          className="flex items-start gap-2.5 rounded-xl border border-green-200 bg-green-50 p-3.5 text-xs text-green-800"
         >
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
           <span>{actionMessage}</span>
         </div>
       )}
 
       {/* Prominent Item Details Hero Card */}
-      <section className="overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/75 shadow-2xl">
+      <section className="overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white shadow-sm">
         <div className="grid lg:grid-cols-12">
           {/* Image Stage */}
-          <div className="relative flex min-h-[280px] items-center justify-center border-b border-slate-800 bg-gradient-to-br from-slate-950 via-slate-950 to-indigo-950/30 p-4 sm:min-h-[360px] lg:col-span-5 lg:border-r lg:border-b-0">
+          <div className="relative flex min-h-[280px] items-center justify-center border-b border-[#E2E8F0] bg-slate-100 p-4 sm:min-h-[360px] lg:col-span-5 lg:border-r lg:border-b-0">
             {item.image_url ? (
               <img
                 src={item.image_url}
@@ -353,13 +353,13 @@ export function ItemDetailPage() {
                 className="max-h-[380px] w-full rounded-2xl object-contain"
               />
             ) : (
-              <div className="flex flex-col items-center gap-2 p-8 text-slate-600">
+              <div className="flex flex-col items-center gap-2 p-8 text-slate-400">
                 <ImageOff className="h-12 w-12" />
                 <span className="text-xs">No photo uploaded</span>
               </div>
             )}
 
-            <div className="absolute top-4 left-4 flex items-center gap-2">
+            <div className="absolute top-4 left-4 flex items-center gap-2 rounded-full bg-white/90 px-1 py-0.5 shadow-xs backdrop-blur-xs">
               <StatusBadge type={item.type} />
               <StatusBadge status={item.status} />
             </div>
@@ -369,7 +369,7 @@ export function ItemDetailPage() {
           <div className="flex flex-col justify-between space-y-5 p-6 sm:p-7 lg:col-span-7">
             <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-300">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-[#4F46E5]">
                   <Tag className="h-3.5 w-3.5" />
                   {item.category}
                 </span>
@@ -379,7 +379,7 @@ export function ItemDetailPage() {
                     <button
                       type="button"
                       onClick={() => setClaimTargetItem(item)}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#16A34A] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-green-700"
                     >
                       <ShieldCheck className="h-4 w-4" />
                       Claim This Item
@@ -388,7 +388,7 @@ export function ItemDetailPage() {
                     <Link
                       to="/auth"
                       state={{ from: location }}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#16A34A] px-4 py-2 text-xs font-semibold text-white transition hover:bg-green-700"
                     >
                       <ShieldCheck className="h-4 w-4" />
                       Sign in to Claim
@@ -400,7 +400,7 @@ export function ItemDetailPage() {
                     type="button"
                     disabled={updatingStatus}
                     onClick={() => void handleMarkReturned()}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#16A34A] px-4 py-2 text-xs font-semibold text-white transition hover:bg-green-700 disabled:opacity-50"
                   >
                     <CheckCircle2 className="h-4 w-4" />
                     {updatingStatus ? 'Updating...' : 'Mark as Returned'}
@@ -409,53 +409,61 @@ export function ItemDetailPage() {
               </div>
 
               <div>
-                <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                <h1 className="text-2xl font-bold tracking-tight text-[#111827] sm:text-3xl">
                   {item.title}
                 </h1>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#64748B]">
                   {item.description || 'No additional narrative description provided.'}
                 </p>
               </div>
 
               {/* Status Banner */}
-              <div className="rounded-xl border border-slate-800 bg-slate-950/75 px-3.5 py-2.5 text-xs text-slate-300">
+              <div className="rounded-xl border border-[#E2E8F0] bg-slate-50 px-3.5 py-2.5 text-xs font-medium text-[#64748B]">
                 {getItemStatusSummary(item.status, item.type)}
               </div>
 
               {/* Structured Attributes */}
               <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-slate-800/90 bg-slate-950/60 p-3.5 text-xs">
-                  <span className="text-slate-400">Brand / Model</span>
-                  <p className="mt-1 font-semibold text-white">{item.brand || 'Not specified'}</p>
+                <div className="rounded-xl border border-[#E2E8F0] bg-slate-50/70 p-3.5 text-xs">
+                  <span className="text-[#64748B]">Brand / Model</span>
+                  <p className="mt-1 font-semibold text-[#111827]">
+                    {item.brand || 'Not specified'}
+                  </p>
                 </div>
 
-                <div className="rounded-xl border border-slate-800/90 bg-slate-950/60 p-3.5 text-xs">
-                  <span className="inline-flex items-center gap-1 text-slate-400">
-                    <Palette className="h-3.5 w-3.5 text-indigo-400" />
+                <div className="rounded-xl border border-[#E2E8F0] bg-slate-50/70 p-3.5 text-xs">
+                  <span className="inline-flex items-center gap-1 text-[#64748B]">
+                    <Palette className="h-3.5 w-3.5 text-[#4F46E5]" />
                     Primary Color
                   </span>
-                  <p className="mt-1 font-semibold text-white">{item.color || 'Not specified'}</p>
+                  <p className="mt-1 font-semibold text-[#111827]">
+                    {item.color || 'Not specified'}
+                  </p>
                 </div>
 
-                <div className="rounded-xl border border-slate-800/90 bg-slate-950/60 p-3.5 text-xs">
-                  <span className="inline-flex items-center gap-1 text-slate-400">
-                    <MapPin className="h-3.5 w-3.5 text-indigo-400" />
+                <div className="rounded-xl border border-[#E2E8F0] bg-slate-50/70 p-3.5 text-xs">
+                  <span className="inline-flex items-center gap-1 text-[#64748B]">
+                    <MapPin className="h-3.5 w-3.5 text-[#4F46E5]" />
                     Location {item.type === 'lost' ? 'Lost' : 'Found'}
                   </span>
-                  <p className="mt-1 break-words font-semibold text-white">{item.location_name}</p>
+                  <p className="mt-1 break-words font-semibold text-[#111827]">
+                    {item.location_name}
+                  </p>
                 </div>
 
-                <div className="rounded-xl border border-slate-800/90 bg-slate-950/60 p-3.5 text-xs">
-                  <span className="inline-flex items-center gap-1 text-slate-400">
-                    <Calendar className="h-3.5 w-3.5 text-indigo-400" />
+                <div className="rounded-xl border border-[#E2E8F0] bg-slate-50/70 p-3.5 text-xs">
+                  <span className="inline-flex items-center gap-1 text-[#64748B]">
+                    <Calendar className="h-3.5 w-3.5 text-[#4F46E5]" />
                     Date Reported
                   </span>
-                  <p className="mt-1 font-semibold text-white">{formatEventDate(item.event_date)}</p>
+                  <p className="mt-1 font-semibold text-[#111827]">
+                    {formatEventDate(item.event_date)}
+                  </p>
                 </div>
 
-                <div className="rounded-xl border border-slate-800/90 bg-slate-950/60 p-3.5 text-xs sm:col-span-2">
-                  <span className="text-slate-400">Distinctive Characteristics</span>
-                  <p className="mt-1 break-words font-medium text-slate-200">
+                <div className="rounded-xl border border-[#E2E8F0] bg-slate-50/70 p-3.5 text-xs sm:col-span-2">
+                  <span className="text-[#64748B]">Distinctive Characteristics</span>
+                  <p className="mt-1 break-words font-medium text-[#111827]">
                     {item.distinctive_features || 'None listed'}
                   </p>
                 </div>
@@ -463,12 +471,12 @@ export function ItemDetailPage() {
             </div>
 
             {item.ai_tags && item.ai_tags.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-800/80 pt-4">
-                <span className="mr-1 text-[11px] font-medium text-slate-400">AI Tags:</span>
+              <div className="flex flex-wrap items-center gap-1.5 border-t border-[#E2E8F0] pt-4">
+                <span className="mr-1 text-[11px] font-medium text-[#64748B]">AI Tags:</span>
                 {item.ai_tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full bg-indigo-500/15 px-2.5 py-0.5 text-xs text-indigo-300"
+                    className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-[#4F46E5]"
                   >
                     #{tag}
                   </span>
@@ -481,11 +489,11 @@ export function ItemDetailPage() {
 
       {/* Owner Controls & Private Clue (Strictly Owner-Only) */}
       {isOwner && (
-        <section className="space-y-4 rounded-2xl border border-indigo-500/30 bg-indigo-950/20 p-5 sm:p-6">
+        <section className="space-y-4 rounded-2xl border border-indigo-200 bg-indigo-50/40 p-5 shadow-xs sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="text-base font-semibold text-white">Manage Your Report</h2>
-              <p className="text-xs text-slate-400">
+              <h2 className="text-base font-semibold text-[#111827]">Manage Your Report</h2>
+              <p className="text-xs text-[#64748B]">
                 Update status as your case progresses or remove this listing.
               </p>
             </div>
@@ -499,8 +507,8 @@ export function ItemDetailPage() {
                   onClick={() => void handleStatusChange(statusOption)}
                   className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition ${
                     item.status === statusOption
-                      ? 'bg-indigo-500 text-white'
-                      : 'border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800'
+                      ? 'bg-[#4F46E5] text-white'
+                      : 'border border-[#E2E8F0] bg-white text-[#64748B] hover:bg-slate-50 hover:text-[#111827]'
                   } disabled:opacity-60`}
                 >
                   {statusOption}
@@ -511,7 +519,7 @@ export function ItemDetailPage() {
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(true)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-semibold text-rose-300 hover:bg-rose-500/20"
+                  className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   Delete
@@ -522,7 +530,7 @@ export function ItemDetailPage() {
                     type="button"
                     disabled={deleting}
                     onClick={() => void handleDelete()}
-                    className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-500 disabled:opacity-50"
+                    className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-50"
                   >
                     {deleting ? 'Deleting...' : 'Confirm Delete'}
                   </button>
@@ -530,7 +538,7 @@ export function ItemDetailPage() {
                     type="button"
                     disabled={deleting}
                     onClick={() => setConfirmDelete(false)}
-                    className="rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs text-slate-300 hover:bg-slate-800"
+                    className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs text-[#64748B] hover:bg-slate-50"
                   >
                     Cancel
                   </button>
@@ -540,8 +548,8 @@ export function ItemDetailPage() {
           </div>
 
           {privateClue && (
-            <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-200">
-              <Lock className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+            <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900">
+              <Lock className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
               <div>
                 <span className="font-semibold">Your Private Verification Clue (Owner Only): </span>
                 <span className="break-words">{privateClue}</span>
@@ -552,20 +560,20 @@ export function ItemDetailPage() {
       )}
 
       {/* AI Detective Matches Section */}
-      <section className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
+      <section className="space-y-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <Radar className="h-5 w-5 text-indigo-400" />
+            <Radar className="h-5 w-5 text-[#4F46E5]" />
             <div>
-              <h2 className="flex flex-wrap items-center gap-2 text-lg font-semibold text-white">
+              <h2 className="flex flex-wrap items-center gap-2 text-lg font-semibold text-[#111827]">
                 AI Detective Suggested Matches
                 {matches.length > 0 && (
-                  <span className="rounded-full bg-indigo-500/20 px-2.5 py-0.5 text-xs font-semibold text-indigo-300">
+                  <span className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-[#4F46E5]">
                     {matches.length} found
                   </span>
                 )}
               </h2>
-              <p className="mt-0.5 text-xs text-slate-400">
+              <p className="mt-0.5 text-xs text-[#64748B]">
                 Comparing this {item.type} report against active{' '}
                 {item.type === 'lost' ? 'found' : 'lost'} items using Google Gemini.
               </p>
@@ -578,7 +586,7 @@ export function ItemDetailPage() {
                 type="button"
                 disabled={scanningMatches}
                 onClick={() => void handleRunDetectiveScan()}
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:bg-indigo-400 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#4F46E5] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {scanningMatches ? (
                   <>
@@ -596,7 +604,7 @@ export function ItemDetailPage() {
               <Link
                 to="/auth"
                 state={{ from: location }}
-                className="rounded-xl border border-indigo-500/40 bg-indigo-500/10 px-3.5 py-2 text-xs font-semibold text-indigo-300 hover:bg-indigo-500/20"
+                className="rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-[#4F46E5] hover:bg-indigo-100"
               >
                 Sign in to Run AI Scan
               </Link>
@@ -606,27 +614,27 @@ export function ItemDetailPage() {
         {matchError && (
           <div
             role="alert"
-            className="flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-200"
+            className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800"
           >
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
             <span>{matchError}</span>
           </div>
         )}
 
         {matchInfo && (
-          <div className="rounded-xl border border-indigo-500/25 bg-indigo-500/10 p-3 text-xs text-indigo-200">
+          <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3 text-xs font-medium text-[#4F46E5]">
             {matchInfo}
           </div>
         )}
 
         {loadingMatches || scanningMatches ? (
           <div className="space-y-4">
-            <div className="h-64 animate-pulse rounded-2xl border border-slate-800 bg-slate-950/60" />
+            <div className="h-64 animate-pulse rounded-2xl border border-[#E2E8F0] bg-slate-100" />
           </div>
         ) : matches.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-800 bg-slate-950/50 p-6 text-center text-xs text-slate-400">
+          <div className="rounded-xl border border-dashed border-[#E2E8F0] bg-slate-50 p-6 text-center text-xs text-[#64748B]">
             No AI matches saved for this case yet. Click{' '}
-            <span className="font-semibold text-indigo-300">Run AI Detective Scan</span> to compare against opposite reports.
+            <span className="font-semibold text-[#4F46E5]">Run AI Detective Scan</span> to compare against opposite reports.
           </div>
         ) : (
           <div className="space-y-5">
@@ -653,11 +661,13 @@ export function ItemDetailPage() {
       </section>
 
       {/* Ownership Verification & Claim Section */}
-      <section className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
+      <section className="space-y-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-emerald-300">
+          <div className="flex items-center gap-2 text-[#16A34A]">
             <ShieldCheck className="h-5 w-5" />
-            <h2 className="text-base font-semibold text-white">Ownership Verification &amp; Claims</h2>
+            <h2 className="text-base font-semibold text-[#111827]">
+              Ownership Verification &amp; Claims
+            </h2>
           </div>
 
           {isOwner && item.status === 'claimed' && (
@@ -665,7 +675,7 @@ export function ItemDetailPage() {
               type="button"
               disabled={updatingStatus}
               onClick={() => void handleMarkReturned()}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#16A34A] px-4 py-2 text-xs font-semibold text-white transition hover:bg-green-700 disabled:opacity-50"
             >
               <CheckCircle2 className="h-4 w-4" />
               {updatingStatus ? 'Updating...' : 'Mark as Returned'}
@@ -675,39 +685,39 @@ export function ItemDetailPage() {
 
         {item.type === 'found' ? (
           isOwner ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/60 p-4 text-xs text-slate-300">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-slate-50 p-4 text-xs text-[#64748B]">
               <span>
                 You reported this found item. Review incoming ownership claims and compare verification answers from your Dashboard.
               </span>
               <Link
                 to="/dashboard"
-                className="rounded-lg bg-indigo-500 px-3.5 py-2 font-semibold text-white hover:bg-indigo-400"
+                className="rounded-lg bg-[#4F46E5] px-3.5 py-2 font-semibold text-white hover:bg-indigo-700"
               >
                 Review Claims
               </Link>
             </div>
           ) : !user ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/60 p-4 text-xs text-slate-300">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-slate-50 p-4 text-xs text-[#64748B]">
               <span>
                 Think this found item belongs to you? Sign in to submit private ownership verification details.
               </span>
               <Link
                 to="/auth"
                 state={{ from: location }}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2 font-semibold text-slate-950 hover:bg-emerald-400"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#16A34A] px-4 py-2 font-semibold text-white hover:bg-green-700"
               >
                 <ShieldCheck className="h-4 w-4" />
                 Sign in to Claim This Item
               </Link>
             </div>
           ) : existingClaim ? (
-            <div className="space-y-2 rounded-xl border border-slate-800 bg-slate-950/70 p-4 text-xs">
+            <div className="space-y-2 rounded-xl border border-[#E2E8F0] bg-slate-50 p-4 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-semibold text-white">Your Claim Submission</span>
+                <span className="font-semibold text-[#111827]">Your Claim Submission</span>
                 <ClaimStatusBadge status={existingClaim.status} />
               </div>
-              <p className="break-words text-slate-300">{existingClaim.message}</p>
-              <p className="text-slate-400">
+              <p className="break-words text-[#111827]">{existingClaim.message}</p>
+              <p className="text-[#64748B]">
                 {existingClaim.status === 'pending'
                   ? 'Pending review by the finder. Check your Dashboard for updates.'
                   : existingClaim.status === 'approved'
@@ -718,27 +728,27 @@ export function ItemDetailPage() {
               </p>
             </div>
           ) : item.status === 'active' ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-500/25 bg-emerald-950/15 p-4">
-              <p className="text-xs leading-relaxed text-slate-300">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-green-200 bg-green-50/70 p-4">
+              <p className="text-xs leading-relaxed text-[#111827]">
                 Think this is your lost item? Submit a private verification clue only the real owner would know so the finder can verify ownership safely.
               </p>
               <button
                 type="button"
                 onClick={() => setClaimTargetItem(item)}
-                className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400"
+                className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#16A34A] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-green-700"
               >
                 <ShieldCheck className="h-4 w-4" />
                 Claim This Item
               </button>
             </div>
           ) : (
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#64748B]">
               This item is currently <span className="font-semibold capitalize">{item.status}</span> and is no longer accepting new claims.
             </p>
           )
         ) : (
-          <p className="text-xs leading-relaxed text-slate-400">
-            This is a <span className="font-semibold text-rose-300">Lost</span> item report. If AI Detective finds a matching <span className="font-semibold text-emerald-300">Found</span> item above, click <span className="font-semibold text-emerald-300">Claim This Item</span> on that match to verify ownership.
+          <p className="text-xs leading-relaxed text-[#64748B]">
+            This is a <span className="font-semibold text-rose-700">Lost</span> item report. If AI Detective finds a matching <span className="font-semibold text-[#16A34A]">Found</span> item above, click <span className="font-semibold text-[#16A34A]">Claim This Item</span> on that match to verify ownership.
           </p>
         )}
       </section>

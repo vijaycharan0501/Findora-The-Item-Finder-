@@ -156,18 +156,18 @@ export function ReportItemPage() {
 
   if (createdItem) {
     return (
-      <div className="mx-auto max-w-xl rounded-2xl border border-emerald-500/30 bg-slate-900/80 p-6 text-center sm:p-8">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
+      <div className="mx-auto max-w-xl rounded-2xl border border-green-200 bg-white p-6 text-center shadow-sm sm:p-8">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-green-50 text-[#16A34A]">
           <CheckCircle2 className="h-7 w-7" />
         </div>
-        <h1 className="mt-4 text-2xl font-bold text-white">Report Published!</h1>
-        <p className="mt-2 text-sm text-slate-300">
-          Your <span className="font-semibold uppercase">{createdItem.type}</span> report for{' '}
-          <span className="font-semibold text-white">{createdItem.title}</span> is now live on the FINDORA feed.
+        <h1 className="mt-4 text-2xl font-bold text-[#111827]">Report Published!</h1>
+        <p className="mt-2 text-sm text-[#64748B]">
+          Your <span className="font-semibold uppercase text-[#111827]">{createdItem.type}</span> report for{' '}
+          <span className="font-semibold text-[#111827]">{createdItem.title}</span> is now live on the FINDORA feed.
         </p>
 
         {matchStatusNote && (
-          <div className="mt-4 rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-3 text-xs text-indigo-200">
+          <div className="mt-4 rounded-xl border border-indigo-200 bg-indigo-50 p-3 text-xs font-medium text-[#4F46E5]">
             {matchStatusNote}
           </div>
         )}
@@ -175,14 +175,14 @@ export function ReportItemPage() {
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
             to={`/items/${createdItem.id}`}
-            className="rounded-xl bg-indigo-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-400"
+            className="rounded-xl bg-[#4F46E5] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700"
           >
             View Case Details
           </Link>
           <button
             type="button"
             onClick={resetForm}
-            className="rounded-xl border border-slate-700 bg-slate-950 px-5 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-slate-800"
+            className="rounded-xl border border-[#E2E8F0] bg-white px-5 py-2.5 text-sm font-semibold text-[#111827] transition hover:bg-slate-50"
           >
             Report Another Item
           </button>
@@ -194,8 +194,10 @@ export function ReportItemPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white sm:text-3xl">Report a Lost or Found Item</h1>
-        <p className="mt-1 text-sm text-slate-400">
+        <h1 className="text-2xl font-bold text-[#111827] sm:text-3xl">
+          Report a Lost or Found Item
+        </h1>
+        <p className="mt-1 text-sm text-[#64748B]">
           Share clear item details and a photo so owners and finders can spot matches quickly.
         </p>
       </div>
@@ -203,16 +205,16 @@ export function ReportItemPage() {
       {errorMessage && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-xs text-rose-200"
+          className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-800"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
           <span>{errorMessage}</span>
         </div>
       )}
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-5 rounded-2xl border border-slate-800 bg-slate-900/70 p-6"
+        className="space-y-5 rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm"
       >
         <div className="grid grid-cols-2 gap-3">
           <button
@@ -221,8 +223,8 @@ export function ReportItemPage() {
             onClick={() => setItemType('lost')}
             className={`rounded-xl border py-3 text-sm font-semibold transition ${
               itemType === 'lost'
-                ? 'border-rose-500 bg-rose-500/15 text-rose-300'
-                : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-200'
+                ? 'border-rose-300 bg-rose-50 text-rose-700'
+                : 'border-[#E2E8F0] bg-slate-50 text-[#64748B] hover:text-[#111827]'
             }`}
           >
             I Lost Something
@@ -233,8 +235,8 @@ export function ReportItemPage() {
             onClick={() => setItemType('found')}
             className={`rounded-xl border py-3 text-sm font-semibold transition ${
               itemType === 'found'
-                ? 'border-emerald-500 bg-emerald-500/15 text-emerald-300'
-                : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-200'
+                ? 'border-green-300 bg-green-50 text-[#16A34A]'
+                : 'border-[#E2E8F0] bg-slate-50 text-[#64748B] hover:text-[#111827]'
             }`}
           >
             I Found Something
@@ -253,8 +255,8 @@ export function ReportItemPage() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="item-title" className="mb-1.5 block text-xs font-medium text-slate-300">
-              Item Title <span className="text-rose-400">*</span>
+            <label htmlFor="item-title" className="mb-1.5 block text-xs font-medium text-[#111827]">
+              Item Title <span className="text-rose-600">*</span>
             </label>
             <input
               id="item-title"
@@ -265,23 +267,23 @@ export function ReportItemPage() {
               onChange={(e) => setTitle(e.target.value)}
               disabled={submitting}
               placeholder="e.g., Sony WH-1000XM4 Headphones"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60"
+              className="w-full rounded-xl border border-[#E2E8F0] bg-slate-50 px-3.5 py-2.5 text-sm text-[#111827] placeholder:text-slate-400 focus:border-[#4F46E5] focus:bg-white focus:outline-none disabled:opacity-60"
             />
           </div>
 
           <div>
             <label
               htmlFor="item-category"
-              className="mb-1.5 block text-xs font-medium text-slate-300"
+              className="mb-1.5 block text-xs font-medium text-[#111827]"
             >
-              Category <span className="text-rose-400">*</span>
+              Category <span className="text-rose-600">*</span>
             </label>
             <select
               id="item-category"
               value={category}
               onChange={(e) => setCategory(e.target.value as ItemCategory)}
               disabled={submitting}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none disabled:opacity-60"
+              className="w-full rounded-xl border border-[#E2E8F0] bg-slate-50 px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#4F46E5] focus:bg-white focus:outline-none disabled:opacity-60"
             >
               {ITEM_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -295,7 +297,7 @@ export function ReportItemPage() {
         <div>
           <label
             htmlFor="item-description"
-            className="mb-1.5 block text-xs font-medium text-slate-300"
+            className="mb-1.5 block text-xs font-medium text-[#111827]"
           >
             Description
           </label>
@@ -306,13 +308,13 @@ export function ReportItemPage() {
             onChange={(e) => setDescription(e.target.value)}
             disabled={submitting}
             placeholder="Describe what happened, case/cover details, or where it was last seen..."
-            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60"
+            className="w-full rounded-xl border border-[#E2E8F0] bg-slate-50 px-3.5 py-2.5 text-sm text-[#111827] placeholder:text-slate-400 focus:border-[#4F46E5] focus:bg-white focus:outline-none disabled:opacity-60"
           />
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="item-color" className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label htmlFor="item-color" className="mb-1.5 block text-xs font-medium text-[#111827]">
               Primary Color
             </label>
             <input
@@ -322,12 +324,12 @@ export function ReportItemPage() {
               onChange={(e) => setColor(e.target.value)}
               disabled={submitting}
               placeholder="e.g., Matte Black"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60"
+              className="w-full rounded-xl border border-[#E2E8F0] bg-slate-50 px-3.5 py-2.5 text-sm text-[#111827] placeholder:text-slate-400 focus:border-[#4F46E5] focus:bg-white focus:outline-none disabled:opacity-60"
             />
           </div>
 
           <div>
-            <label htmlFor="item-brand" className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label htmlFor="item-brand" className="mb-1.5 block text-xs font-medium text-[#111827]">
               Brand / Model
             </label>
             <input
@@ -337,7 +339,7 @@ export function ReportItemPage() {
               onChange={(e) => setBrand(e.target.value)}
               disabled={submitting}
               placeholder="e.g., Sony / Apple / Hydro Flask"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60"
+              className="w-full rounded-xl border border-[#E2E8F0] bg-slate-50 px-3.5 py-2.5 text-sm text-[#111827] placeholder:text-slate-400 focus:border-[#4F46E5] focus:bg-white focus:outline-none disabled:opacity-60"
             />
           </div>
         </div>
@@ -345,7 +347,7 @@ export function ReportItemPage() {
         <div>
           <label
             htmlFor="item-features"
-            className="mb-1.5 block text-xs font-medium text-slate-300"
+            className="mb-1.5 block text-xs font-medium text-[#111827]"
           >
             Distinctive Characteristics
           </label>
@@ -356,7 +358,7 @@ export function ReportItemPage() {
             onChange={(e) => setDistinctiveFeatures(e.target.value)}
             disabled={submitting}
             placeholder="e.g., Small silver star sticker on left side, minor scuff near hinge"
-            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60"
+            className="w-full rounded-xl border border-[#E2E8F0] bg-slate-50 px-3.5 py-2.5 text-sm text-[#111827] placeholder:text-slate-400 focus:border-[#4F46E5] focus:bg-white focus:outline-none disabled:opacity-60"
           />
         </div>
 
@@ -364,10 +366,10 @@ export function ReportItemPage() {
           <div>
             <label
               htmlFor="item-location"
-              className="mb-1.5 block text-xs font-medium text-slate-300"
+              className="mb-1.5 block text-xs font-medium text-[#111827]"
             >
               Location {itemType === 'lost' ? 'Lost' : 'Found'}{' '}
-              <span className="text-rose-400">*</span>
+              <span className="text-rose-600">*</span>
             </label>
             <input
               id="item-location"
@@ -378,13 +380,13 @@ export function ReportItemPage() {
               onChange={(e) => setLocationName(e.target.value)}
               disabled={submitting}
               placeholder="e.g., Engineering Library 2nd Floor"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60"
+              className="w-full rounded-xl border border-[#E2E8F0] bg-slate-50 px-3.5 py-2.5 text-sm text-[#111827] placeholder:text-slate-400 focus:border-[#4F46E5] focus:bg-white focus:outline-none disabled:opacity-60"
             />
           </div>
 
           <div>
-            <label htmlFor="item-date" className="mb-1.5 block text-xs font-medium text-slate-300">
-              Date {itemType === 'lost' ? 'Lost' : 'Found'} <span className="text-rose-400">*</span>
+            <label htmlFor="item-date" className="mb-1.5 block text-xs font-medium text-[#111827]">
+              Date {itemType === 'lost' ? 'Lost' : 'Found'} <span className="text-rose-600">*</span>
             </label>
             <input
               id="item-date"
@@ -394,20 +396,20 @@ export function ReportItemPage() {
               value={eventDate}
               onChange={(e) => setEventDate(e.target.value)}
               disabled={submitting}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none disabled:opacity-60"
+              className="w-full rounded-xl border border-[#E2E8F0] bg-slate-50 px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#4F46E5] focus:bg-white focus:outline-none disabled:opacity-60"
             />
           </div>
         </div>
 
-        <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4">
+        <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4">
           <label
             htmlFor="private-clue"
-            className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-amber-300"
+            className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-amber-800"
           >
-            <ShieldAlert className="h-4 w-4" />
+            <ShieldAlert className="h-4 w-4 text-amber-600" />
             Private Verification Clue (Optional — Owner Only)
           </label>
-          <p className="mb-2 text-[11px] text-slate-400">
+          <p className="mb-2 text-[11px] text-[#64748B]">
             Save a hidden detail (e.g., lockscreen wallpaper, item inside pocket, serial suffix). Stored separately and never shown publicly.
           </p>
           <input
@@ -417,14 +419,14 @@ export function ReportItemPage() {
             onChange={(e) => setPrivateClue(e.target.value)}
             disabled={submitting}
             placeholder="e.g., Contains a blue metro card inside front zipper"
-            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-amber-500 focus:outline-none disabled:opacity-60"
+            className="w-full rounded-xl border border-amber-200 bg-white px-3.5 py-2 text-sm text-[#111827] placeholder:text-slate-400 focus:border-amber-500 focus:outline-none disabled:opacity-60"
           />
         </div>
 
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-400 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#4F46E5] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? (
             <>

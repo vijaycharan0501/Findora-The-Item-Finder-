@@ -88,18 +88,18 @@ export function AuthPage() {
   };
 
   return (
-    <div className="mx-auto max-w-md space-y-6 rounded-2xl border border-slate-800 bg-slate-900/80 p-6 sm:p-8">
+    <div className="mx-auto max-w-md space-y-6 rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
       <div className="text-center">
-        <h1 className="text-2xl font-bold text-white">
+        <h1 className="text-2xl font-bold text-[#111827]">
           {mode === 'signin' ? 'Welcome back' : 'Create your FINDORA account'}
         </h1>
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="mt-1 text-sm text-[#64748B]">
           Sign in to report Lost or Found items, upload photos, and manage your cases.
         </p>
       </div>
 
       {!isSupabaseConfigured && (
-        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
           {supabaseConfigError ??
             'Supabase keys are not configured yet (frontend/.env.local). Add your credentials to enable authentication.'}
         </div>
@@ -108,9 +108,9 @@ export function AuthPage() {
       {errorMessage && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-xs text-rose-200"
+          className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-800"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
           <span>{errorMessage}</span>
         </div>
       )}
@@ -118,9 +118,9 @@ export function AuthPage() {
       {successMessage && (
         <div
           role="status"
-          className="flex items-start gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs text-emerald-200"
+          className="flex items-start gap-2.5 rounded-xl border border-green-200 bg-green-50 p-3.5 text-xs text-green-800"
         >
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
           <span>{successMessage}</span>
         </div>
       )}
@@ -128,11 +128,11 @@ export function AuthPage() {
       <form onSubmit={handleSubmit} className="space-y-4">
         {mode === 'signup' && (
           <div>
-            <label htmlFor="auth-name" className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label htmlFor="auth-name" className="mb-1.5 block text-xs font-medium text-[#111827]">
               Full Name
             </label>
             <div className="relative">
-              <User className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-500" />
+              <User className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <input
                 id="auth-name"
                 type="text"
@@ -141,18 +141,18 @@ export function AuthPage() {
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Alex Morgan"
                 disabled={submitting}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2.5 pr-3.5 pl-10 text-sm text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60"
+                className="w-full rounded-xl border border-[#E2E8F0] bg-slate-50 py-2.5 pr-3.5 pl-10 text-sm text-[#111827] placeholder:text-slate-400 focus:border-[#4F46E5] focus:bg-white focus:outline-none disabled:opacity-60"
               />
             </div>
           </div>
         )}
 
         <div>
-          <label htmlFor="auth-email" className="mb-1.5 block text-xs font-medium text-slate-300">
+          <label htmlFor="auth-email" className="mb-1.5 block text-xs font-medium text-[#111827]">
             Email
           </label>
           <div className="relative">
-            <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               id="auth-email"
               type="email"
@@ -162,17 +162,17 @@ export function AuthPage() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
               disabled={submitting}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2.5 pr-3.5 pl-10 text-sm text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60"
+              className="w-full rounded-xl border border-[#E2E8F0] bg-slate-50 py-2.5 pr-3.5 pl-10 text-sm text-[#111827] placeholder:text-slate-400 focus:border-[#4F46E5] focus:bg-white focus:outline-none disabled:opacity-60"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="auth-password" className="mb-1.5 block text-xs font-medium text-slate-300">
+          <label htmlFor="auth-password" className="mb-1.5 block text-xs font-medium text-[#111827]">
             Password
           </label>
           <div className="relative">
-            <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               id="auth-password"
               type="password"
@@ -183,7 +183,7 @@ export function AuthPage() {
               onChange={(e) => setPassword(e.target.value)}
               placeholder="At least 6 characters"
               disabled={submitting}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2.5 pr-3.5 pl-10 text-sm text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60"
+              className="w-full rounded-xl border border-[#E2E8F0] bg-slate-50 py-2.5 pr-3.5 pl-10 text-sm text-[#111827] placeholder:text-slate-400 focus:border-[#4F46E5] focus:bg-white focus:outline-none disabled:opacity-60"
             />
           </div>
         </div>
@@ -191,7 +191,7 @@ export function AuthPage() {
         <button
           type="submit"
           disabled={!isSupabaseConfigured || submitting}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-500 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-400 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#4F46E5] py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
           {submitting
@@ -204,14 +204,14 @@ export function AuthPage() {
         </button>
       </form>
 
-      <div className="text-center text-xs text-slate-400">
+      <div className="text-center text-xs text-[#64748B]">
         {mode === 'signin' ? (
           <>
             Need an account?{' '}
             <button
               type="button"
               onClick={() => switchMode('signup')}
-              className="font-semibold text-indigo-400 hover:underline"
+              className="font-semibold text-[#4F46E5] hover:underline"
             >
               Sign up
             </button>
@@ -222,7 +222,7 @@ export function AuthPage() {
             <button
               type="button"
               onClick={() => switchMode('signin')}
-              className="font-semibold text-indigo-400 hover:underline"
+              className="font-semibold text-[#4F46E5] hover:underline"
             >
               Sign in
             </button>

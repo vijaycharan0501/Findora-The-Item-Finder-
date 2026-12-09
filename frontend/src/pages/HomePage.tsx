@@ -182,40 +182,35 @@ export function HomePage() {
   return (
     <div className="space-y-12">
       {/* 1. Hero Section + Live Database Stats */}
-      <section className="relative overflow-hidden rounded-3xl border border-slate-800/90 bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950/70 p-6 shadow-2xl sm:p-10">
-        <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-indigo-500/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl" />
-
-        <div className="relative space-y-8">
+      <section className="rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-10">
+        <div className="space-y-8">
           <div className="max-w-3xl space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/35 bg-indigo-500/10 px-3.5 py-1 text-xs font-medium text-indigo-200">
-              <Sparkles className="h-3.5 w-3.5 text-indigo-400" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 text-xs font-semibold text-[#4F46E5]">
+              <Sparkles className="h-3.5 w-3.5" />
               <span>AI Lost &amp; Found Detective • Powered by Google Gemini &amp; Supabase</span>
             </div>
 
-            <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+            <h1 className="text-3xl font-extrabold tracking-tight text-[#111827] sm:text-5xl">
               Lost something? Let{' '}
-              <span className="bg-gradient-to-r from-indigo-400 to-emerald-400 bg-clip-text text-transparent">
-                FINDORA
-              </span>{' '}
+              <span className="text-[#4F46E5]">FINDORA</span>{' '}
               solve the match.
             </h1>
 
-            <p className="text-base leading-relaxed text-slate-300 sm:text-lg">
+            <p className="text-base leading-relaxed text-[#64748B] sm:text-lg">
               Upload a photo or describe what you lost or found. FINDORA extracts key details, compares active reports with AI confidence scoring, and verifies ownership safely before handover.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 to="/report?type=lost"
-                className="inline-flex items-center gap-2 rounded-xl bg-rose-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-rose-500/20 transition hover:bg-rose-400"
+                className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-rose-700"
               >
                 Report Lost Item
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/report?type=found"
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#16A34A] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-green-700"
               >
                 Report Found Item
                 <ArrowRight className="h-4 w-4" />
@@ -225,51 +220,51 @@ export function HomePage() {
 
           {/* Real Database Statistics */}
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            <div className="rounded-2xl border border-slate-800/80 bg-slate-900/75 p-4 backdrop-blur">
-              <div className="flex items-center justify-between text-xs text-slate-400">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-slate-50/70 p-4">
+              <div className="flex items-center justify-between text-xs font-medium text-[#64748B]">
                 <span>Active Lost</span>
-                <PackageSearch className="h-4 w-4 text-rose-400" />
+                <PackageSearch className="h-4 w-4 text-rose-600" />
               </div>
               {loading ? (
-                <div className="mt-2 h-7 w-12 animate-pulse rounded bg-slate-800" />
+                <div className="mt-2 h-7 w-12 animate-pulse rounded bg-slate-200" />
               ) : (
-                <p className="mt-1.5 text-2xl font-bold text-white">{stats.lostCount}</p>
+                <p className="mt-1.5 text-2xl font-bold text-[#111827]">{stats.lostCount}</p>
               )}
             </div>
 
-            <div className="rounded-2xl border border-slate-800/80 bg-slate-900/75 p-4 backdrop-blur">
-              <div className="flex items-center justify-between text-xs text-slate-400">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-slate-50/70 p-4">
+              <div className="flex items-center justify-between text-xs font-medium text-[#64748B]">
                 <span>Active Found</span>
-                <PackageCheck className="h-4 w-4 text-emerald-400" />
+                <PackageCheck className="h-4 w-4 text-[#16A34A]" />
               </div>
               {loading ? (
-                <div className="mt-2 h-7 w-12 animate-pulse rounded bg-slate-800" />
+                <div className="mt-2 h-7 w-12 animate-pulse rounded bg-slate-200" />
               ) : (
-                <p className="mt-1.5 text-2xl font-bold text-white">{stats.foundCount}</p>
+                <p className="mt-1.5 text-2xl font-bold text-[#111827]">{stats.foundCount}</p>
               )}
             </div>
 
-            <div className="rounded-2xl border border-indigo-500/25 bg-indigo-950/30 p-4 backdrop-blur">
-              <div className="flex items-center justify-between text-xs text-indigo-200">
+            <div className="rounded-2xl border border-indigo-200 bg-indigo-50/60 p-4">
+              <div className="flex items-center justify-between text-xs font-medium text-[#4F46E5]">
                 <span>AI Matches</span>
-                <Radar className="h-4 w-4 text-indigo-400" />
+                <Radar className="h-4 w-4 text-[#4F46E5]" />
               </div>
               {loading ? (
-                <div className="mt-2 h-7 w-12 animate-pulse rounded bg-slate-800" />
+                <div className="mt-2 h-7 w-12 animate-pulse rounded bg-indigo-100" />
               ) : (
-                <p className="mt-1.5 text-2xl font-bold text-indigo-300">{stats.matchCount}</p>
+                <p className="mt-1.5 text-2xl font-bold text-[#4F46E5]">{stats.matchCount}</p>
               )}
             </div>
 
-            <div className="rounded-2xl border border-slate-800/80 bg-slate-900/75 p-4 backdrop-blur">
-              <div className="flex items-center justify-between text-xs text-slate-400">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-slate-50/70 p-4">
+              <div className="flex items-center justify-between text-xs font-medium text-[#64748B]">
                 <span>Categories Active</span>
-                <Layers className="h-4 w-4 text-cyan-400" />
+                <Layers className="h-4 w-4 text-[#4F46E5]" />
               </div>
               {loading ? (
-                <div className="mt-2 h-7 w-12 animate-pulse rounded bg-slate-800" />
+                <div className="mt-2 h-7 w-12 animate-pulse rounded bg-slate-200" />
               ) : (
-                <p className="mt-1.5 text-2xl font-bold text-white">{stats.categoryCount}</p>
+                <p className="mt-1.5 text-2xl font-bold text-[#111827]">{stats.categoryCount}</p>
               )}
             </div>
           </div>
@@ -277,11 +272,11 @@ export function HomePage() {
       </section>
 
       {!isSupabaseConfigured && (
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200">
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
+        <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
           <div>
             <p className="font-semibold">Supabase connection required</p>
-            <p className="mt-0.5 text-xs text-amber-200/90">
+            <p className="mt-0.5 text-xs text-amber-700">
               {supabaseConfigError ??
                 'Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to frontend/.env.local to load live reports.'}
             </p>
@@ -292,15 +287,15 @@ export function HomePage() {
       {claimSuccessNote && (
         <div
           role="status"
-          className="flex items-start justify-between gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-xs text-emerald-200"
+          className="flex items-start justify-between gap-3 rounded-2xl border border-green-200 bg-green-50 p-4 text-xs text-green-800"
         >
           <div className="flex items-start gap-2.5">
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#16A34A]" />
             <span>{claimSuccessNote}</span>
           </div>
           <Link
             to="/dashboard"
-            className="shrink-0 font-semibold text-emerald-300 hover:underline"
+            className="shrink-0 font-semibold text-[#16A34A] hover:underline"
           >
             Go to Dashboard →
           </Link>
@@ -311,32 +306,32 @@ export function HomePage() {
       {errorMessage && (
         <div
           role="alert"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-200"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"
         >
           <div className="flex items-center gap-2.5">
-            <AlertCircle className="h-5 w-5 shrink-0 text-rose-400" />
+            <AlertCircle className="h-5 w-5 shrink-0 text-rose-600" />
             <span>{errorMessage}</span>
           </div>
           <button
             type="button"
             onClick={() => void fetchHomepageData()}
-            className="rounded-lg bg-rose-500/20 px-3 py-1.5 text-xs font-semibold text-rose-200 hover:bg-rose-500/30"
+            className="rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
           >
             Try Again
           </button>
         </div>
       )}
 
-      {/* 2. AI Detective Matches Showcase (From Real Supabase Matches Table) */}
+      {/* 2. AI Detective Matches Showcase */}
       {isSupabaseConfigured && (
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="flex items-center gap-2 text-xl font-bold text-white">
-                <Sparkles className="h-5 w-5 text-indigo-400" />
+              <h2 className="flex items-center gap-2 text-xl font-bold text-[#111827]">
+                <Sparkles className="h-5 w-5 text-[#4F46E5]" />
                 AI Detective Matches
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#64748B]">
                 Side-by-side Lost &amp; Found leads ranked from highest AI confidence score.
               </p>
             </div>
@@ -345,7 +340,7 @@ export function HomePage() {
               <button
                 type="button"
                 onClick={() => setShowAllMatches((prev) => !prev)}
-                className="rounded-xl border border-indigo-500/35 bg-indigo-500/10 px-3.5 py-2 text-xs font-semibold text-indigo-200 transition hover:bg-indigo-500/20"
+                className="rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-[#4F46E5] transition hover:bg-indigo-100"
               >
                 {showAllMatches ? 'Show Top 2 Matches' : `Show All ${matchPairs.length} Matches`}
               </button>
@@ -353,14 +348,14 @@ export function HomePage() {
           </div>
 
           {loading ? (
-            <div className="h-72 animate-pulse rounded-2xl border border-slate-800 bg-slate-900/60" />
+            <div className="h-72 animate-pulse rounded-2xl border border-[#E2E8F0] bg-white" />
           ) : matchPairs.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 p-8 text-center">
-              <Radar className="mx-auto h-8 w-8 text-indigo-400/70" />
-              <h3 className="mt-3 text-sm font-semibold text-white">
+            <div className="rounded-2xl border border-dashed border-[#E2E8F0] bg-white p-8 text-center">
+              <Radar className="mx-auto h-8 w-8 text-[#4F46E5]/70" />
+              <h3 className="mt-3 text-sm font-semibold text-[#111827]">
                 No active AI matches detected yet
               </h3>
-              <p className="mx-auto mt-1 max-w-md text-xs text-slate-400">
+              <p className="mx-auto mt-1 max-w-md text-xs text-[#64748B]">
                 Once matching Lost and Found items are reported and scanned, AI Detective leads appear right here for quick review and claiming.
               </p>
             </div>
@@ -384,8 +379,8 @@ export function HomePage() {
       <section className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-xl font-bold text-white">Active Lost &amp; Found Reports</h2>
-            <p className="text-xs text-slate-400">
+            <h2 className="text-xl font-bold text-[#111827]">Active Lost &amp; Found Reports</h2>
+            <p className="text-xs text-[#64748B]">
               Browse live active community reports or filter by item type and category.
             </p>
           </div>
@@ -394,18 +389,18 @@ export function HomePage() {
               type="button"
               onClick={() => void fetchHomepageData()}
               disabled={loading || !isSupabaseConfigured}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-slate-800 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#111827] shadow-xs transition hover:bg-slate-50 disabled:opacity-50"
             >
-              <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`h-3.5 w-3.5 text-[#64748B] ${loading ? 'animate-spin' : ''}`} />
               Refresh
             </button>
-            <span className="rounded-full bg-slate-800 px-3 py-1 text-xs font-medium text-slate-300">
+            <span className="rounded-full border border-[#E2E8F0] bg-white px-3 py-1 text-xs font-medium text-[#64748B]">
               {filteredItems.length} {filteredItems.length === 1 ? 'item' : 'items'}
             </span>
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 md:flex-row md:items-center">
+        <div className="flex flex-col gap-3 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs md:flex-row md:items-center">
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
@@ -413,14 +408,14 @@ export function HomePage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by item, brand, color, sticker, or location..."
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2.5 pr-9 pl-10 text-sm text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-xl border border-[#E2E8F0] bg-slate-50 py-2.5 pr-9 pl-10 text-sm text-[#111827] placeholder:text-slate-400 focus:border-[#4F46E5] focus:bg-white focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 aria-label="Clear search"
                 onClick={() => setSearchQuery('')}
-                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:bg-slate-200 hover:text-[#111827]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -435,8 +430,8 @@ export function HomePage() {
                 onClick={() => setActiveType(tab)}
                 className={`rounded-lg px-3.5 py-2 text-xs font-semibold uppercase tracking-wide transition ${
                   activeType === tab
-                    ? 'bg-indigo-500 text-white shadow-sm shadow-indigo-500/30'
-                    : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                    ? 'bg-[#4F46E5] text-white shadow-xs'
+                    : 'bg-slate-100 text-[#64748B] hover:bg-slate-200 hover:text-[#111827]'
                 }`}
               >
                 {tab}
@@ -447,7 +442,7 @@ export function HomePage() {
               aria-label="Filter by category"
               value={activeCategory}
               onChange={(e) => setActiveCategory(e.target.value)}
-              className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-200 focus:border-indigo-500 focus:outline-none"
+              className="rounded-lg border border-[#E2E8F0] bg-slate-50 px-3 py-2 text-xs font-medium text-[#111827] focus:border-[#4F46E5] focus:bg-white focus:outline-none"
             >
               <option value="All">All Categories</option>
               {ITEM_CATEGORIES.map((category) => (
@@ -465,23 +460,23 @@ export function HomePage() {
             {[1, 2, 3].map((n) => (
               <div
                 key={n}
-                className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60"
+                className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-xs"
               >
-                <div className="h-44 w-full animate-pulse bg-slate-800/80" />
+                <div className="h-44 w-full animate-pulse bg-slate-200" />
                 <div className="space-y-3 p-5">
-                  <div className="h-3 w-20 animate-pulse rounded bg-slate-800" />
-                  <div className="h-5 w-3/4 animate-pulse rounded bg-slate-800" />
-                  <div className="h-3.5 w-full animate-pulse rounded bg-slate-800/70" />
-                  <div className="h-3.5 w-2/3 animate-pulse rounded bg-slate-800/70" />
+                  <div className="h-3 w-20 animate-pulse rounded bg-slate-200" />
+                  <div className="h-5 w-3/4 animate-pulse rounded bg-slate-200" />
+                  <div className="h-3.5 w-full animate-pulse rounded bg-slate-100" />
+                  <div className="h-3.5 w-2/3 animate-pulse rounded bg-slate-100" />
                 </div>
               </div>
             ))}
           </div>
         ) : filteredItems.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 px-6 py-14 text-center">
-            <Inbox className="h-10 w-10 text-slate-500" />
-            <h3 className="mt-3 text-base font-semibold text-white">No active reports found</h3>
-            <p className="mt-1 max-w-md text-xs text-slate-400">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#E2E8F0] bg-white px-6 py-14 text-center">
+            <Inbox className="h-10 w-10 text-slate-400" />
+            <h3 className="mt-3 text-base font-semibold text-[#111827]">No active reports found</h3>
+            <p className="mt-1 max-w-md text-xs text-[#64748B]">
               {items.length === 0
                 ? 'Be the first to report a lost or found item on FINDORA.'
                 : 'No active reports matched your current search or filter criteria.'}
@@ -495,14 +490,14 @@ export function HomePage() {
                     setActiveType('all');
                     setActiveCategory('All');
                   }}
-                  className="rounded-xl border border-slate-700 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800"
+                  className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-semibold text-[#111827] hover:bg-slate-50"
                 >
                   Clear Filters
                 </button>
               )}
               <Link
                 to="/report"
-                className="rounded-xl bg-indigo-500 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-400"
+                className="rounded-xl bg-[#4F46E5] px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
               >
                 Report an Item
               </Link>

@@ -8,15 +8,15 @@ interface ClaimStatusBadgeProps {
 export function ClaimStatusBadge({ status }: ClaimStatusBadgeProps) {
   const config: Record<ClaimStatus, { style: string; Icon: typeof Clock }> = {
     pending: {
-      style: 'bg-amber-500/15 text-amber-300 ring-amber-500/35',
+      style: 'bg-amber-50 text-amber-700 ring-amber-200',
       Icon: Clock,
     },
     approved: {
-      style: 'bg-emerald-500/15 text-emerald-300 ring-emerald-500/35',
+      style: 'bg-green-50 text-[#16A34A] ring-green-200',
       Icon: CheckCircle2,
     },
     rejected: {
-      style: 'bg-rose-500/15 text-rose-300 ring-rose-500/35',
+      style: 'bg-rose-50 text-rose-700 ring-rose-200',
       Icon: XCircle,
     },
   };

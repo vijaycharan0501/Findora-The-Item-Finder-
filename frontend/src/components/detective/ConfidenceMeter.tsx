@@ -10,25 +10,22 @@ export function ConfidenceMeter({ score, variant = 'both' }: ConfidenceMeterProp
     clamped >= 75
       ? {
           label: 'High Confidence',
-          badge: 'bg-emerald-500/15 text-emerald-300 ring-emerald-500/35',
-          bar: 'bg-gradient-to-r from-emerald-500 to-teal-400',
-          stroke: 'text-emerald-400',
-          glow: 'shadow-emerald-500/20',
+          badge: 'bg-green-50 text-[#16A34A] ring-green-200',
+          bar: 'bg-[#16A34A]',
+          stroke: 'text-[#16A34A]',
         }
       : clamped >= 50
         ? {
             label: 'Moderate Confidence',
-            badge: 'bg-indigo-500/15 text-indigo-300 ring-indigo-500/35',
-            bar: 'bg-gradient-to-r from-indigo-500 to-cyan-400',
-            stroke: 'text-indigo-400',
-            glow: 'shadow-indigo-500/20',
+            badge: 'bg-indigo-50 text-[#4F46E5] ring-indigo-200',
+            bar: 'bg-[#4F46E5]',
+            stroke: 'text-[#4F46E5]',
           }
         : {
             label: 'Possible Clue',
-            badge: 'bg-slate-700/60 text-slate-300 ring-slate-600/40',
-            bar: 'bg-gradient-to-r from-purple-500 to-indigo-400',
-            stroke: 'text-purple-400',
-            glow: 'shadow-purple-500/15',
+            badge: 'bg-slate-100 text-[#64748B] ring-slate-200',
+            bar: 'bg-slate-500',
+            stroke: 'text-slate-500',
           };
 
   const radius = 26;
@@ -39,7 +36,7 @@ export function ConfidenceMeter({ score, variant = 'both' }: ConfidenceMeterProp
     <div className="flex items-center gap-4">
       {(variant === 'ring' || variant === 'both') && (
         <div
-          className={`relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-slate-950/90 shadow-lg ${tone.glow}`}
+          className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#E2E8F0] bg-white shadow-xs"
           aria-label={`Match confidence ${clamped}%`}
         >
           <svg className="h-16 w-16 -rotate-90" viewBox="0 0 64 64">
@@ -50,7 +47,7 @@ export function ConfidenceMeter({ score, variant = 'both' }: ConfidenceMeterProp
               fill="none"
               stroke="currentColor"
               strokeWidth="5"
-              className="text-slate-800"
+              className="text-slate-200"
             />
             <circle
               cx="32"
@@ -65,7 +62,7 @@ export function ConfidenceMeter({ score, variant = 'both' }: ConfidenceMeterProp
               className={`transition-all duration-700 ${tone.stroke}`}
             />
           </svg>
-          <span className="absolute text-sm font-bold text-white">{clamped}%</span>
+          <span className="absolute text-sm font-bold text-[#111827]">{clamped}%</span>
         </div>
       )}
 
@@ -77,9 +74,9 @@ export function ConfidenceMeter({ score, variant = 'both' }: ConfidenceMeterProp
             >
               {tone.label}
             </span>
-            <span className="font-semibold text-slate-200">{clamped}% Confidence</span>
+            <span className="font-semibold text-[#111827]">{clamped}% Confidence</span>
           </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800/90">
+          <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
             <div
               className={`h-full rounded-full transition-all duration-700 ${tone.bar}`}
               style={{ width: `${clamped}%` }}
