@@ -1,0 +1,9 @@
+project_id = "findora-hackathon"
+
+# Auth is verified explicitly inside each Edge Function via supabase.auth.getUser()
+# so CORS preflight requests and Supabase publishable keys work reliably.
+[functions.analyze-item]
+verify_jwt = false
+
+[functions.find-matches]
+verify_jwt = false

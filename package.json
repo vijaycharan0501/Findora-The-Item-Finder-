@@ -1,0 +1,13 @@
+{
+  "name": "findora-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FINDORA – Your AI Lost & Found Detective (Full-Stack Hackathon Project)",
+  "scripts": {
+    "install:frontend": "npm --prefix frontend install",
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "typecheck": "npm --prefix frontend run typecheck",
+    "preview": "npm --prefix frontend run preview"
+  }
+}
