@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, ImageOff, MapPin, Sparkles, Tag } from 'lucide-react';
 import type { ItemRecord } from '../../types/item.types';
@@ -8,7 +9,7 @@ interface ItemCardProps {
   topMatchScore?: number;
 }
 
-export function ItemCard({ item, topMatchScore }: ItemCardProps) {
+export const ItemCard = memo(function ItemCard({ item, topMatchScore }: ItemCardProps) {
   const formattedDate = item.event_date
     ? new Date(`${item.event_date}T00:00:00`).toLocaleDateString(undefined, {
         month: 'short',
@@ -28,6 +29,7 @@ export function ItemCard({ item, topMatchScore }: ItemCardProps) {
             src={item.image_url}
             alt={item.title}
             loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
           />
         ) : (
@@ -93,4 +95,4 @@ export function ItemCard({ item, topMatchScore }: ItemCardProps) {
       </div>
     </Link>
   );
-}
+});

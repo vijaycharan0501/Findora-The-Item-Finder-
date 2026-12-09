@@ -306,3 +306,17 @@ export async function getTopMatchScoresByItem(): Promise<Record<string, number>>
 
   return bestByItem;
 }
+
+export async function listActiveMatches(): Promise<MatchRecord[]> {
+  const supabase = getSupabaseClient();
+  const { data, error } = await supabase
+    .from('matches')
+    .select('id, lost_item_id, found_item_id, confidence_score, ai_reason, created_at')
+    .order('confidence_score', { ascending: false });
+
+  if (error) {
+    throw new Error(`Failed to load AI Detective matches: ${error.message}`);
+  }
+
+  return (data ?? []) as MatchRecord[];
+}

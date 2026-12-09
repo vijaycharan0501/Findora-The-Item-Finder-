@@ -1,7 +1,11 @@
+import { memo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  Calendar,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   ImageOff,
   MapPin,
   Radar,
@@ -11,13 +15,13 @@ import {
 } from 'lucide-react';
 import type { ClaimRecord } from '../../types/claim.types';
 import type { ItemRecord } from '../../types/item.types';
-import type { MatchWithItem } from '../../types/match.types';
+import type { MatchPair, MatchWithItem } from '../../types/match.types';
 import { ClaimStatusBadge } from '../claims/ClaimStatusBadge';
 import { ConfidenceMeter } from './ConfidenceMeter';
 
 interface MatchCardProps {
-  match: MatchWithItem;
-  currentItem: ItemRecord;
+  match: MatchWithItem | MatchPair;
+  currentItem?: ItemRecord;
   currentUserId?: string | null;
   existingFoundClaim?: ClaimRecord | null;
   onClaimFoundItem?: (foundItem: ItemRecord) => void;
@@ -118,6 +122,8 @@ function ItemPhotoPanel({ item, label }: { item: ItemRecord; label: 'LOST ITEM' 
           <img
             src={item.image_url}
             alt={`${label}: ${item.title}`}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
           />
         ) : (
@@ -130,9 +136,7 @@ function ItemPhotoPanel({ item, label }: { item: ItemRecord; label: 'LOST ITEM' 
 
       <span
         className={`absolute top-3 left-3 inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold tracking-wider uppercase shadow-md ${
-          isLost
-            ? 'bg-rose-500 text-white'
-            : 'bg-emerald-400 text-slate-950'
+          isLost ? 'bg-rose-500 text-white' : 'bg-emerald-400 text-slate-950'
         }`}
       >
         {label}
@@ -203,25 +207,106 @@ function ItemComparisonColumn({
   );
 }
 
-export function MatchCard({
+function ExpandedItemExtra({
+  item,
+  label,
+}: {
+  item: ItemRecord;
+  label: string;
+}) {
+  return (
+    <div className="space-y-2.5 rounded-xl border border-slate-800 bg-slate-900/70 p-4 text-xs">
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-semibold text-white">{label}</span>
+        <Link
+          to={`/items/${item.id}`}
+          className="font-semibold text-indigo-400 hover:text-indigo-300"
+        >
+          Open Full Page →
+        </Link>
+      </div>
+
+      <div>
+        <span className="text-slate-400">Description</span>
+        <p className="mt-0.5 leading-relaxed text-slate-200">
+          {item.description || 'No description provided.'}
+        </p>
+      </div>
+
+      <div>
+        <span className="text-slate-400">Distinctive Features</span>
+        <p className="mt-0.5 text-slate-200">
+          {item.distinctive_features || 'None listed'}
+        </p>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-slate-400">
+        <span className="inline-flex items-center gap-1">
+          <Calendar className="h-3.5 w-3.5 text-indigo-400" />
+          Reported: {item.event_date}
+        </span>
+      </div>
+
+      {item.ai_tags && item.ai_tags.length > 0 && (
+        <div className="flex flex-wrap gap-1.5 pt-1">
+          {item.ai_tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full bg-indigo-500/15 px-2 py-0.5 text-[11px] text-indigo-300"
+            >
+              #{tag}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function resolvePair(
+  match: MatchWithItem | MatchPair,
+  currentItem?: ItemRecord
+): { lostItem: ItemRecord; foundItem: ItemRecord; detailTargetId: string } {
+  if ('lost_item' in match && 'found_item' in match) {
+    return {
+      lostItem: match.lost_item,
+      foundItem: match.found_item,
+      detailTargetId: match.found_item.id,
+    };
+  }
+
+  const base = currentItem ?? match.matched_item;
+  const lostItem = base.type === 'lost' ? base : match.matched_item;
+  const foundItem = base.type === 'found' ? base : match.matched_item;
+
+  return {
+    lostItem,
+    foundItem,
+    detailTargetId: match.matched_item.id,
+  };
+}
+
+export const MatchCard = memo(function MatchCard({
   match,
   currentItem,
   currentUserId,
   existingFoundClaim,
   onClaimFoundItem,
 }: MatchCardProps) {
-  const { matched_item: targetItem, confidence_score, ai_reason } = match;
-  const lostItem = currentItem.type === 'lost' ? currentItem : targetItem;
-  const foundItem = currentItem.type === 'found' ? currentItem : targetItem;
+  const [expanded, setExpanded] = useState(false);
+
+  const { confidence_score, ai_reason } = match;
+  const { lostItem, foundItem, detailTargetId } = resolvePair(match, currentItem);
   const isHighConfidence = confidence_score >= 75;
   const factualPoints = deriveFactualMatchPoints(lostItem, foundItem);
+
   const isOwnFoundItem = Boolean(currentUserId && currentUserId === foundItem.user_id);
+  const isClaimContextAllowed = !currentItem || currentItem.type === 'lost';
   const canClaimMatchedFound =
-    currentItem.type === 'lost' &&
+    isClaimContextAllowed &&
     foundItem.status === 'active' &&
     !isOwnFoundItem &&
-    !existingFoundClaim &&
-    Boolean(onClaimFoundItem);
+    !existingFoundClaim;
 
   return (
     <article
@@ -296,43 +381,89 @@ export function MatchCard({
           <ItemComparisonColumn item={foundItem} heading="Found Item Details" tone="found" />
         </div>
 
-        {/* E. Action Buttons */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-4">
-          <div>
-            {currentItem.type === 'lost' && existingFoundClaim && (
-              <div className="inline-flex items-center gap-2 text-xs text-slate-300">
-                <span>Your claim status:</span>
-                <ClaimStatusBadge status={existingFoundClaim.status} />
-              </div>
+        {/* Expandable More Details Section */}
+        <div>
+          <button
+            type="button"
+            aria-expanded={expanded}
+            onClick={() => setExpanded((prev) => !prev)}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-indigo-500/40 hover:bg-slate-900"
+          >
+            {expanded ? (
+              <>
+                <ChevronUp className="h-4 w-4 text-indigo-400" />
+                Hide Extra Details
+              </>
+            ) : (
+              <>
+                <ChevronDown className="h-4 w-4 text-indigo-400" />
+                View More Details
+              </>
             )}
-            {currentItem.type === 'lost' && isOwnFoundItem && (
-              <span className="text-xs text-slate-400">
-                You reported this found item.
-              </span>
+          </button>
+
+          {expanded && (
+            <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <ExpandedItemExtra item={lostItem} label="Lost Item Extra Details" />
+              <ExpandedItemExtra item={foundItem} label="Found Item Extra Details" />
+            </div>
+          )}
+        </div>
+
+        {/* E. Quick Actions */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-4">
+          <div className="flex flex-wrap items-center gap-2">
+            {existingFoundClaim && (
+              <Link
+                to="/dashboard"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:bg-slate-800"
+              >
+                <span>View Claim Status</span>
+                <ClaimStatusBadge status={existingFoundClaim.status} />
+              </Link>
+            )}
+
+            {isOwnFoundItem && (
+              <Link
+                to="/dashboard"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/35 bg-indigo-500/15 px-3.5 py-2 text-xs font-semibold text-indigo-200 transition hover:bg-indigo-500/25"
+              >
+                <ShieldCheck className="h-4 w-4" />
+                Review Claim
+              </Link>
             )}
           </div>
 
           <div className="flex w-full flex-wrap justify-end gap-3 sm:w-auto">
-            {canClaimMatchedFound && onClaimFoundItem && (
-              <button
-                type="button"
-                onClick={() => onClaimFoundItem(foundItem)}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-5 py-3 text-sm font-semibold text-emerald-300 transition hover:bg-emerald-500/25 sm:w-auto"
-              >
-                <ShieldCheck className="h-4 w-4" />
-                Claim This Item
-              </button>
-            )}
+            {canClaimMatchedFound &&
+              (currentUserId && onClaimFoundItem ? (
+                <button
+                  type="button"
+                  onClick={() => onClaimFoundItem(foundItem)}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-5 py-3 text-sm font-semibold text-emerald-300 transition hover:bg-emerald-500/25 sm:w-auto"
+                >
+                  <ShieldCheck className="h-4 w-4" />
+                  Claim This Item
+                </button>
+              ) : !currentUserId ? (
+                <Link
+                  to="/auth"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-5 py-3 text-sm font-semibold text-emerald-300 transition hover:bg-emerald-500/25 sm:w-auto"
+                >
+                  <ShieldCheck className="h-4 w-4" />
+                  Claim This Item
+                </Link>
+              ) : null)}
 
             <Link
-              to={`/items/${targetItem.id}`}
+              to={`/items/${detailTargetId}`}
               className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition sm:w-auto ${
                 isHighConfidence
                   ? 'bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/20 hover:bg-emerald-400'
                   : 'bg-indigo-500 text-white shadow-lg shadow-indigo-500/20 hover:bg-indigo-400'
               }`}
             >
-              View Match Details
+              View Item Details
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -340,4 +471,4 @@ export function MatchCard({
       </div>
     </article>
   );
-}
+});

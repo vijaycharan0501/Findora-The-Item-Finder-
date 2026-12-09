@@ -34,7 +34,7 @@ BEGIN
     RAISE EXCEPTION 'Authentication required to review claims.' USING ERRCODE = '42501';
   END IF;
 
-  IF p_decision NOT IN ('approved', 'rejected') THEN
+  IF p_decision IS NULL OR p_decision NOT IN ('approved', 'rejected') THEN
     RAISE EXCEPTION 'Invalid claim decision. Must be approved or rejected.' USING ERRCODE = '22023';
   END IF;
 
@@ -109,7 +109,7 @@ END;
 $$;
 
 -- ============================================================================
--- 3. Atomic RPC: Finder/owner marks a claimed or active item as Returned
+-- 3. Atomic RPC: Finder/owner marks a claimed item as Returned
 -- ============================================================================
 CREATE OR REPLACE FUNCTION public.mark_item_returned(
   p_item_id uuid
@@ -142,8 +142,9 @@ BEGIN
     RAISE EXCEPTION 'Only the item owner can mark this item as returned.' USING ERRCODE = '42501';
   END IF;
 
-  IF v_item.status = 'returned' THEN
-    RETURN v_item;
+  IF v_item.status <> 'claimed' THEN
+    RAISE EXCEPTION 'Only claimed items can be marked as returned (current status: %).', v_item.status
+      USING ERRCODE = '22023';
   END IF;
 
   UPDATE public.items

@@ -14,6 +14,11 @@ export interface MatchWithItem extends MatchRecord {
   matched_item: ItemRecord;
 }
 
+export interface MatchPair extends MatchRecord {
+  lost_item: ItemRecord;
+  found_item: ItemRecord;
+}
+
 export interface AiItemAnalysis {
   title: string;
   category: ItemCategory;
