@@ -6,9 +6,12 @@ import {
   Calendar,
   CheckCircle2,
   ImageOff,
+  LayoutDashboard,
   Loader2,
   Lock,
   MapPin,
+  Palette,
+  Radar,
   ShieldCheck,
   Sparkles,
   Tag,
@@ -35,6 +38,29 @@ import {
 import type { ClaimRecord } from '../types/claim.types';
 import type { ItemRecord } from '../types/item.types';
 import type { MatchWithItem } from '../types/match.types';
+
+function formatEventDate(dateStr: string): string {
+  if (!dateStr) return 'Not specified';
+  const parsed = new Date(`${dateStr}T00:00:00`);
+  if (Number.isNaN(parsed.getTime())) return dateStr;
+  return parsed.toLocaleDateString(undefined, {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+
+function getItemStatusSummary(status: ItemStatus, type: 'lost' | 'found'): string {
+  if (status === 'active') {
+    return type === 'found'
+      ? 'Active case: open for AI matching and ownership verification claims.'
+      : 'Active case: AI Detective can compare this report against found items.';
+  }
+  if (status === 'claimed') {
+    return 'Claim approved: awaiting physical handover confirmation to mark as Returned.';
+  }
+  return 'Case resolved: this item has been marked as Returned.';
+}
 
 export function ItemDetailPage() {
   const { id } = useParams();
@@ -230,9 +256,20 @@ export function ItemDetailPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-slate-400">
-        <Loader2 className="h-7 w-7 animate-spin text-indigo-400" />
-        <p className="text-sm">Loading case file...</p>
+      <div className="mx-auto max-w-5xl space-y-6">
+        <div className="h-5 w-36 animate-pulse rounded bg-slate-800" />
+        <div className="grid overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/70 lg:grid-cols-12">
+          <div className="h-80 animate-pulse bg-slate-800/70 lg:col-span-5" />
+          <div className="space-y-4 p-6 lg:col-span-7">
+            <div className="h-5 w-32 animate-pulse rounded bg-slate-800" />
+            <div className="h-8 w-3/4 animate-pulse rounded bg-slate-800" />
+            <div className="h-16 w-full animate-pulse rounded bg-slate-800/70" />
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="h-16 animate-pulse rounded-xl bg-slate-800/70" />
+              <div className="h-16 animate-pulse rounded-xl bg-slate-800/70" />
+            </div>
+          </div>
+        </div>
       </div>
     );
   }
@@ -257,15 +294,31 @@ export function ItemDetailPage() {
     );
   }
 
+  const canVisitorClaimFoundItem =
+    item.type === 'found' && item.status === 'active' && !isOwner && !existingClaim;
+
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
-      <Link
-        to="/"
-        className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-white"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Back to Explore Feed
-      </Link>
+    <div className="mx-auto max-w-5xl space-y-6">
+      {/* Top Navigation */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 transition hover:text-white"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back to Explore Feed
+        </Link>
+
+        {user && (
+          <Link
+            to="/dashboard"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:bg-slate-800"
+          >
+            <LayoutDashboard className="h-3.5 w-3.5 text-indigo-400" />
+            My Dashboard
+          </Link>
+        )}
+      </div>
 
       {errorMessage && (
         <div
@@ -280,75 +333,138 @@ export function ItemDetailPage() {
       {actionMessage && (
         <div
           role="status"
-          className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs text-emerald-200"
+          className="flex items-start gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs text-emerald-200"
         >
-          {actionMessage}
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+          <span>{actionMessage}</span>
         </div>
       )}
 
-      <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70">
-        <div className="grid md:grid-cols-5">
-          <div className="flex min-h-64 items-center justify-center border-b border-slate-800 bg-slate-950 md:col-span-2 md:border-r md:border-b-0">
+      {/* Prominent Item Details Hero Card */}
+      <section className="overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/75 shadow-2xl">
+        <div className="grid lg:grid-cols-12">
+          {/* Image Stage */}
+          <div className="relative flex min-h-[280px] items-center justify-center border-b border-slate-800 bg-gradient-to-br from-slate-950 via-slate-950 to-indigo-950/30 p-4 sm:min-h-[360px] lg:col-span-5 lg:border-r lg:border-b-0">
             {item.image_url ? (
               <img
                 src={item.image_url}
                 alt={item.title}
-                className="h-full max-h-96 w-full object-contain p-3"
+                decoding="async"
+                className="max-h-[380px] w-full rounded-2xl object-contain"
               />
             ) : (
               <div className="flex flex-col items-center gap-2 p-8 text-slate-600">
-                <ImageOff className="h-10 w-10" />
+                <ImageOff className="h-12 w-12" />
                 <span className="text-xs">No photo uploaded</span>
               </div>
             )}
+
+            <div className="absolute top-4 left-4 flex items-center gap-2">
+              <StatusBadge type={item.type} />
+              <StatusBadge status={item.status} />
+            </div>
           </div>
 
-          <div className="space-y-5 p-6 md:col-span-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <StatusBadge type={item.type} />
-                <StatusBadge status={item.status} />
-              </div>
-              <span className="inline-flex items-center gap-1 text-xs font-medium text-indigo-400">
-                <Tag className="h-3.5 w-3.5" />
-                {item.category}
-              </span>
-            </div>
+          {/* Item Metadata & Quick Actions */}
+          <div className="flex flex-col justify-between space-y-5 p-6 sm:p-7 lg:col-span-7">
+            <div className="space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-300">
+                  <Tag className="h-3.5 w-3.5" />
+                  {item.category}
+                </span>
 
-            <div>
-              <h1 className="text-2xl font-bold text-white">{item.title}</h1>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                {item.description || 'No additional narrative description provided.'}
-              </p>
-            </div>
+                {canVisitorClaimFoundItem &&
+                  (user ? (
+                    <button
+                      type="button"
+                      onClick={() => setClaimTargetItem(item)}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400"
+                    >
+                      <ShieldCheck className="h-4 w-4" />
+                      Claim This Item
+                    </button>
+                  ) : (
+                    <Link
+                      to="/auth"
+                      state={{ from: location }}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400"
+                    >
+                      <ShieldCheck className="h-4 w-4" />
+                      Sign in to Claim
+                    </Link>
+                  ))}
 
-            <div className="grid gap-3 rounded-xl border border-slate-800 bg-slate-950/60 p-4 text-xs sm:grid-cols-2">
-              <div>
-                <span className="text-slate-500">Brand / Model</span>
-                <p className="mt-0.5 font-medium text-slate-200">{item.brand || 'Not specified'}</p>
+                {isOwner && item.status === 'claimed' && (
+                  <button
+                    type="button"
+                    disabled={updatingStatus}
+                    onClick={() => void handleMarkReturned()}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-50"
+                  >
+                    <CheckCircle2 className="h-4 w-4" />
+                    {updatingStatus ? 'Updating...' : 'Mark as Returned'}
+                  </button>
+                )}
               </div>
+
               <div>
-                <span className="text-slate-500">Color</span>
-                <p className="mt-0.5 font-medium text-slate-200">{item.color || 'Not specified'}</p>
-              </div>
-              <div className="sm:col-span-2">
-                <span className="text-slate-500">Distinctive Characteristics</span>
-                <p className="mt-0.5 font-medium text-slate-200">
-                  {item.distinctive_features || 'None listed'}
+                <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                  {item.title}
+                </h1>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                  {item.description || 'No additional narrative description provided.'}
                 </p>
               </div>
-              <div className="flex items-center gap-1.5 text-slate-300">
-                <MapPin className="h-3.5 w-3.5 text-indigo-400" />
-                <span>{item.location_name}</span>
+
+              {/* Status Banner */}
+              <div className="rounded-xl border border-slate-800 bg-slate-950/75 px-3.5 py-2.5 text-xs text-slate-300">
+                {getItemStatusSummary(item.status, item.type)}
               </div>
-              <div className="flex items-center gap-1.5 text-slate-300">
-                <Calendar className="h-3.5 w-3.5 text-indigo-400" />
-                <span>{item.event_date}</span>
+
+              {/* Structured Attributes */}
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="rounded-xl border border-slate-800/90 bg-slate-950/60 p-3.5 text-xs">
+                  <span className="text-slate-400">Brand / Model</span>
+                  <p className="mt-1 font-semibold text-white">{item.brand || 'Not specified'}</p>
+                </div>
+
+                <div className="rounded-xl border border-slate-800/90 bg-slate-950/60 p-3.5 text-xs">
+                  <span className="inline-flex items-center gap-1 text-slate-400">
+                    <Palette className="h-3.5 w-3.5 text-indigo-400" />
+                    Primary Color
+                  </span>
+                  <p className="mt-1 font-semibold text-white">{item.color || 'Not specified'}</p>
+                </div>
+
+                <div className="rounded-xl border border-slate-800/90 bg-slate-950/60 p-3.5 text-xs">
+                  <span className="inline-flex items-center gap-1 text-slate-400">
+                    <MapPin className="h-3.5 w-3.5 text-indigo-400" />
+                    Location {item.type === 'lost' ? 'Lost' : 'Found'}
+                  </span>
+                  <p className="mt-1 break-words font-semibold text-white">{item.location_name}</p>
+                </div>
+
+                <div className="rounded-xl border border-slate-800/90 bg-slate-950/60 p-3.5 text-xs">
+                  <span className="inline-flex items-center gap-1 text-slate-400">
+                    <Calendar className="h-3.5 w-3.5 text-indigo-400" />
+                    Date Reported
+                  </span>
+                  <p className="mt-1 font-semibold text-white">{formatEventDate(item.event_date)}</p>
+                </div>
+
+                <div className="rounded-xl border border-slate-800/90 bg-slate-950/60 p-3.5 text-xs sm:col-span-2">
+                  <span className="text-slate-400">Distinctive Characteristics</span>
+                  <p className="mt-1 break-words font-medium text-slate-200">
+                    {item.distinctive_features || 'None listed'}
+                  </p>
+                </div>
               </div>
             </div>
 
             {item.ai_tags && item.ai_tags.length > 0 && (
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-800/80 pt-4">
+                <span className="mr-1 text-[11px] font-medium text-slate-400">AI Tags:</span>
                 {item.ai_tags.map((tag) => (
                   <span
                     key={tag}
@@ -361,11 +477,11 @@ export function ItemDetailPage() {
             )}
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Owner Controls & Private Clue */}
+      {/* Owner Controls & Private Clue (Strictly Owner-Only) */}
       {isOwner && (
-        <div className="space-y-4 rounded-2xl border border-indigo-500/30 bg-indigo-950/20 p-6">
+        <section className="space-y-4 rounded-2xl border border-indigo-500/30 bg-indigo-950/20 p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h2 className="text-base font-semibold text-white">Manage Your Report</h2>
@@ -427,26 +543,33 @@ export function ItemDetailPage() {
             <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-200">
               <Lock className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
               <div>
-                <span className="font-semibold">Your Private Verification Clue: </span>
-                <span>{privateClue}</span>
+                <span className="font-semibold">Your Private Verification Clue (Owner Only): </span>
+                <span className="break-words">{privateClue}</span>
               </div>
             </div>
           )}
-        </div>
+        </section>
       )}
 
       {/* AI Detective Matches Section */}
-      <section className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+      <section className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="flex items-center gap-2 text-lg font-semibold text-white">
-              <Sparkles className="h-5 w-5 text-indigo-400" />
-              AI Detective Suggested Matches
-            </h2>
-            <p className="mt-0.5 text-xs text-slate-400">
-              Comparing this {item.type} report against active{' '}
-              {item.type === 'lost' ? 'found' : 'lost'} items using Google Gemini.
-            </p>
+          <div className="flex items-center gap-2.5">
+            <Radar className="h-5 w-5 text-indigo-400" />
+            <div>
+              <h2 className="flex flex-wrap items-center gap-2 text-lg font-semibold text-white">
+                AI Detective Suggested Matches
+                {matches.length > 0 && (
+                  <span className="rounded-full bg-indigo-500/20 px-2.5 py-0.5 text-xs font-semibold text-indigo-300">
+                    {matches.length} found
+                  </span>
+                )}
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-400">
+                Comparing this {item.type} report against active{' '}
+                {item.type === 'lost' ? 'found' : 'lost'} items using Google Gemini.
+              </p>
+            </div>
           </div>
 
           {item.status === 'active' &&
@@ -455,7 +578,7 @@ export function ItemDetailPage() {
                 type="button"
                 disabled={scanningMatches}
                 onClick={() => void handleRunDetectiveScan()}
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigo-400 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:bg-indigo-400 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {scanningMatches ? (
                   <>
@@ -472,6 +595,7 @@ export function ItemDetailPage() {
             ) : (
               <Link
                 to="/auth"
+                state={{ from: location }}
                 className="rounded-xl border border-indigo-500/40 bg-indigo-500/10 px-3.5 py-2 text-xs font-semibold text-indigo-300 hover:bg-indigo-500/20"
               >
                 Sign in to Run AI Scan
@@ -495,10 +619,9 @@ export function ItemDetailPage() {
           </div>
         )}
 
-        {loadingMatches ? (
-          <div className="flex items-center gap-2 py-6 text-xs text-slate-400">
-            <Loader2 className="h-4 w-4 animate-spin text-indigo-400" />
-            Loading saved matches...
+        {loadingMatches || scanningMatches ? (
+          <div className="space-y-4">
+            <div className="h-64 animate-pulse rounded-2xl border border-slate-800 bg-slate-950/60" />
           </div>
         ) : matches.length === 0 ? (
           <div className="rounded-xl border border-dashed border-slate-800 bg-slate-950/50 p-6 text-center text-xs text-slate-400">
@@ -530,7 +653,7 @@ export function ItemDetailPage() {
       </section>
 
       {/* Ownership Verification & Claim Section */}
-      <section className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+      <section className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-emerald-300">
             <ShieldCheck className="h-5 w-5" />
@@ -583,7 +706,7 @@ export function ItemDetailPage() {
                 <span className="font-semibold text-white">Your Claim Submission</span>
                 <ClaimStatusBadge status={existingClaim.status} />
               </div>
-              <p className="text-slate-300">{existingClaim.message}</p>
+              <p className="break-words text-slate-300">{existingClaim.message}</p>
               <p className="text-slate-400">
                 {existingClaim.status === 'pending'
                   ? 'Pending review by the finder. Check your Dashboard for updates.'
